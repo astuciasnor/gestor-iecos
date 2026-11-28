@@ -1,18 +1,18 @@
-import { getLocalTodayIso } from './datas.mjs?v=202611281841';
-import { store } from './store.js?v=202611281841';
-import { initUI, showToastWarning, refreshAfterRemoteChange } from './ui.js?v=202611281841';
-import { exportSigaaMetadataJSON } from './exportacoes_ui.js?v=202611281841';
-import { iniciarAcesso, isOnlineMode } from './acesso_ui.js?v=202611281841';
-import { setupAjuda } from './ajuda_ui.js?v=202611281841';
-import { fetchAllocationsForPlans, canPublishToServer, publishAgenda, getPerfil } from './sync_remoto.js?v=202611281841';
-import { filterExportableAllocations } from './academic_rules.mjs?v=202611281841';
+import { getLocalTodayIso } from './datas.mjs?v=202611281848';
+import { store } from './store.js?v=202611281848';
+import { initUI, showToastWarning, refreshAfterRemoteChange } from './ui.js?v=202611281848';
+import { exportSigaaMetadataJSON } from './exportacoes_ui.js?v=202611281848';
+import { iniciarAcesso, isOnlineMode } from './acesso_ui.js?v=202611281848';
+import { setupAjuda } from './ajuda_ui.js?v=202611281848';
+import { fetchAllocationsForPlans, canPublishToServer, publishAgenda, getPerfil } from './sync_remoto.js?v=202611281848';
+import { filterExportableAllocations } from './academic_rules.mjs?v=202611281848';
 import {
   buildPlanScopedPayload,
   buildTurmaParaCursoMap,
   collectAllocationsByCurso,
   buildTodosCursosExportSnapshot,
   buildPublicExportPayload
-} from './serialization.js?v=202611281841';
+} from './serialization.js?v=202611281848';
 
 // Cursos exportaveis: os cadastrados na aba cursos da planilha (dados_app.json).
 function getExportCursosUnidade() {

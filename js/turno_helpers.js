@@ -1,8 +1,8 @@
 // normalizeConflictSlotLabel mora em js/horarios.mjs; e usada aqui e segue exportada daqui.
-import { normalizeConflictSlotLabel } from './horarios.mjs?v=202611281841';
+import { normalizeConflictSlotLabel } from './horarios.mjs?v=202611281848';
 export { normalizeConflictSlotLabel };
-import { store } from './store.js?v=202611281841';
-import { normalizeTurnoKey, getTurnoLetter, mapSlotToTurno, turnoDaTurmaInclui } from './turns.js?v=202611281841';
+import { store } from './store.js?v=202611281848';
+import { normalizeTurnoKey, getTurnoLetter, mapSlotToTurno, turnoDaTurmaInclui } from './turns.js?v=202611281848';
 
 export function normalizeTurnoOfertaKey(value) {
     return normalizeTurnoKey(value);
