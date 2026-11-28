@@ -1,38 +1,38 @@
-import { UNIDADE_PADRAO, unidadeDoCurso } from './unidades.mjs?v=202611281930';
-import { getLocalTodayIso } from './datas.mjs?v=202611281930';
-import { store } from './store.js?v=202611281930';
-import { MAX_FAIXAS, MAX_FAIXAS_COMUM, NUMEROS_FAIXAS, idsDatasFaixas, limiteDeFaixas } from './faixas.mjs?v=202611281930';
-import { ehEstagio, letrasDoTurno } from './estagio.mjs?v=202611281930';
-import { abrirMontarEstagio } from './montar_estagio_ui.js?v=202611281930';
-import { escapeTrocaHtml, contarHorasExecutadas, sugerirInicioSemChoque, fraseComeceEm, cursoDaTurma, sugerirComoResolverChoque, abrirTrocaDeOrdem, ligarTroca } from './troca_ui.js?v=202611281930';
-import { cadastrosDocentes, findNewDocenteNames, getCadastroDocente, refreshAvisoDocenteNovo, coletarCadastrosDocentes, setupAvisoDocenteNovo, ligarCadastroDocente } from './cadastro_docente_ui.js?v=202611281930';
-import { renderOfertasList, ligarListaOfertas } from './lista_ofertas_ui.js?v=202611281930';
-import { ligarImportacao, ligarImportacaoJson, handleImportBloco, updateImportBlocoButtonState } from './importacao_ui.js?v=202611281930';
-import { arrastoAtivo, esquecerAncora, endDrawingDrag, setDrawingCellSelection, marcarAncoraNaGrade, ligarSelecaoDaGrade } from './grade_selecao.js?v=202611281930';
-import { stableStringify } from './sync_diff.mjs?v=202611281930';
-import { getTurnoLetter, mapSlotToTurno, turnoDaTurmaInclui } from './turns.js?v=202611281930';
-import { normalizePeriodo as normalizePeriodoLetivoCode } from './plan_storage.js?v=202611281930';
-import { getCalendarEvents } from './calendar.js?v=202611281930';
-import { isDateOverlap } from './utils.js?v=202611281930';
-import { weeklyState } from './weekly_state.js?v=202611281930';
-import { findPendentesCobertas, isPendenteJaAlocada } from './pendentes.mjs?v=202611281930';
+import { UNIDADE_PADRAO, unidadeDoCurso } from './unidades.mjs?v=202611282031';
+import { getLocalTodayIso } from './datas.mjs?v=202611282031';
+import { store } from './store.js?v=202611282031';
+import { MAX_FAIXAS, MAX_FAIXAS_COMUM, NUMEROS_FAIXAS, idsDatasFaixas, limiteDeFaixas } from './faixas.mjs?v=202611282031';
+import { ehEstagio, letrasDoTurno } from './estagio.mjs?v=202611282031';
+import { abrirMontarEstagio } from './montar_estagio_ui.js?v=202611282031';
+import { escapeTrocaHtml, contarHorasExecutadas, sugerirInicioSemChoque, fraseComeceEm, cursoDaTurma, sugerirComoResolverChoque, abrirTrocaDeOrdem, ligarTroca } from './troca_ui.js?v=202611282031';
+import { cadastrosDocentes, findNewDocenteNames, getCadastroDocente, refreshAvisoDocenteNovo, coletarCadastrosDocentes, setupAvisoDocenteNovo, ligarCadastroDocente } from './cadastro_docente_ui.js?v=202611282031';
+import { renderOfertasList, ligarListaOfertas } from './lista_ofertas_ui.js?v=202611282031';
+import { ligarImportacao, ligarImportacaoJson, handleImportBloco, updateImportBlocoButtonState } from './importacao_ui.js?v=202611282031';
+import { arrastoAtivo, esquecerAncora, endDrawingDrag, setDrawingCellSelection, marcarAncoraNaGrade, ligarSelecaoDaGrade } from './grade_selecao.js?v=202611282031';
+import { stableStringify } from './sync_diff.mjs?v=202611282031';
+import { getTurnoLetter, mapSlotToTurno, turnoDaTurmaInclui } from './turns.js?v=202611282031';
+import { normalizePeriodo as normalizePeriodoLetivoCode } from './plan_storage.js?v=202611282031';
+import { getCalendarEvents } from './calendar.js?v=202611282031';
+import { isDateOverlap } from './utils.js?v=202611282031';
+import { weeklyState } from './weekly_state.js?v=202611282031';
+import { findPendentesCobertas, isPendenteJaAlocada } from './pendentes.mjs?v=202611282031';
 
-import { datasFeriadoDaTurma, feriadosDaTurma } from './feriados.mjs?v=202611281930';
-import { closeFaixaEnds, isPauseEnd, listFaixaPauses } from './pausa_faixas.mjs?v=202611281930';
-import { numeroDaSubturma, isTurmaInteira, proximaSubturma, codigoT01Como, saoSubturmasDiferentes, sufixoSubturma, semSubturma, subturmaFicouSozinha } from './subturmas.mjs?v=202611281930';
-import { abrirMiniCalendario, fecharMiniCalendario, miniCalendarioAberto } from './mini_calendario.mjs?v=202611281930';
+import { datasFeriadoDaTurma, feriadosDaTurma } from './feriados.mjs?v=202611282031';
+import { closeFaixaEnds, isPauseEnd, listFaixaPauses } from './pausa_faixas.mjs?v=202611282031';
+import { numeroDaSubturma, isTurmaInteira, proximaSubturma, codigoT01Como, saoSubturmasDiferentes, sufixoSubturma, semSubturma, subturmaFicouSozinha } from './subturmas.mjs?v=202611282031';
+import { abrirMiniCalendario, fecharMiniCalendario, miniCalendarioAberto } from './mini_calendario.mjs?v=202611282031';
 import {
     getSigaaCode,
     buildScopedSigaaAllocationFromOfferFaixa,
     buildSigaaHorarioResumo
-} from './sigaa_metadata.js?v=202611281930';
+} from './sigaa_metadata.js?v=202611282031';
 import {
     showToastWarning,
     showPersistentStatusMessage,
     copyTextToClipboard,
     flashButtonCopyState,
     setupCopyActionButtons
-} from './ui_feedback.js?v=202611281930';
+} from './ui_feedback.js?v=202611282031';
 import {
     normalizeHexColor,
     adjustHexColor,
@@ -41,7 +41,7 @@ import {
     tonsDaCor,
     aplicarTonsBloco,
     PALETA_CORES
-} from './color_utils.js?v=202611281930';
+} from './color_utils.js?v=202611282031';
 import {
     isFaixaAllocation,
     isPriorityRegularAllocation,
@@ -50,8 +50,8 @@ import {
     normalizeTeacherNameForMatch,
     getDocenteShortLabel,
     getAllocationTeachersForConflict
-} from './allocation_helpers.js?v=202611281930';
-import { setupSeletorCor } from './seletor_cor.js?v=202611281930';
+} from './allocation_helpers.js?v=202611282031';
+import { setupSeletorCor } from './seletor_cor.js?v=202611282031';
 
 import {
     UNIDADES,
@@ -59,11 +59,11 @@ import {
     acharNomeConhecido,
     filtrarDocentes,
     umNomePorPessoa
-} from './docente_nomes.mjs?v=202611281930';
+} from './docente_nomes.mjs?v=202611282031';
 import {
     fetchAllocationsForPlans
-} from './sync_remoto.js?v=202611281930';
-import { resolveBackendMode } from './backend_config.js?v=202611281930';
+} from './sync_remoto.js?v=202611282031';
+import { resolveBackendMode } from './backend_config.js?v=202611282031';
 import {
     normalizeConflictSlotLabel,
     getAvailableTurnoOfertaOptions,
@@ -73,7 +73,7 @@ import {
     buildHorariosForUI,
     getShiftChangeMeta,
     getNativeTurnoValueForAllocation
-} from './turno_helpers.js?v=202611281930';
+} from './turno_helpers.js?v=202611282031';
 import {
     getDisciplinaCHGlobal,
     derivarBloco,
@@ -83,7 +83,7 @@ import {
     getDisciplinaInfo,
     getCursoSiglaDaTurma,
     getPrintAcademicMetaLine
-} from './curso_turma_helpers.js?v=202611281930';
+} from './curso_turma_helpers.js?v=202611282031';
 import {
     renderMonthlyCalendar,
     renderTeacherCalendar,
@@ -91,14 +91,14 @@ import {
     clearTeacherRangeCache,
     setTeacherPeriod,
     getTeacherPeriod
-} from './calendarios_ui.js?v=202611281930';
-import { setupIndicadores, renderIndicadores, setIndicadoresLigacoes } from './indicadores_ui.js?v=202611281930';
+} from './calendarios_ui.js?v=202611282031';
+import { setupIndicadores, renderIndicadores, setIndicadoresLigacoes } from './indicadores_ui.js?v=202611282031';
 import {
     refreshTeacherConflictsUI,
     setCrossPlanLoader,
     setResolverDeChoque,
     acharChoqueComOutroPL
-} from './conflitos_ui.js?v=202611281930';
+} from './conflitos_ui.js?v=202611282031';
 import {
     shouldIgnoreTurmaEventForCandidate,
     candidatoSemChoque,
@@ -114,7 +114,7 @@ import {
     resolveEditableFaixasFromStoredExecution,
     alignFaixasToExecutionEnd,
     buildFinalAdjustmentFaixaSuggestion
-} from './faixa_utils.js?v=202611281930';
+} from './faixa_utils.js?v=202611282031';
 import {
     timeToMinutes,
     shiftISODate,
@@ -128,14 +128,14 @@ import {
     isDateInsideRange,
     formatDateBRShortYear,
     formatDateBR
-} from './date_utils_ui.js?v=202611281930';
+} from './date_utils_ui.js?v=202611282031';
 import {
     initializeWeeklyScheduleForTurma,
     reconcileTurmaSelectionAfterPLChange,
     resetWeeklyViewOnTurmaChange,
     resolveActiveAcademicPeriod,
     slotLabelsOverlap
-} from './academic_rules.mjs?v=202611281930';
+} from './academic_rules.mjs?v=202611282031';
 
 const gridContainer = document.getElementById('weekly-grid');
 const selCurso = document.getElementById('sel-curso');
@@ -7688,6 +7688,9 @@ ligarImportacao({
     resolveOfficialPeriodoLetivoPlan
 });
 
+// Indicadores: relogio que tira a classe da animacao de volta (switchTab).
+let timerSaidaIndicadores = 0;
+
 function switchTab(tabId) {
     document.querySelectorAll('.tab-content').forEach((c) => c.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach((b) => {
@@ -7699,9 +7702,35 @@ function switchTab(tabId) {
 
     const tabEl = document.getElementById(`tab-${tabId}`);
     if (tabEl) tabEl.classList.add('active');
-    // Indicadores (28/11/2026): a barra verde sai e a aba usa a barra lateral
-    // estreita dela (mesmo visual da Agenda do Docente). As outras abas a trazem de volta.
-    document.querySelector('.app-container')?.classList.toggle('em-indicadores', tabId === 'indicadores');
+    // Indicadores (28/11/2026): a barra verde fica estreita (a da aba, com os filtros
+    // dos Indicadores). Ao sair para outra aba, ela volta alargando: a classe
+    // saindo-indicadores fica ate a animacao terminar (css/style.css).
+    // (Uma troca pode chamar switchTab mais de uma vez: so o relogio ou a volta
+    // para os Indicadores tiram a classe.)
+    const app = document.querySelector('.app-container');
+    if (app) {
+        const saiu = app.classList.contains('em-indicadores') && tabId !== 'indicadores';
+        app.classList.toggle('em-indicadores', tabId === 'indicadores');
+        if (tabId === 'indicadores') {
+            window.clearTimeout(timerSaidaIndicadores);
+            app.classList.remove('saindo-indicadores');
+        } else if (saiu) {
+            // A classe sai quando a animacao da barra verde termina (a aba nova pode
+            // levar um tempo para desenhar e a animacao comeca depois); o relogio e
+            // so a reserva (ex.: animacoes desligadas no computador).
+            app.classList.add('saindo-indicadores');
+            const sidebar = app.querySelector(':scope > .sidebar');
+            const tirar = () => {
+                window.clearTimeout(timerSaidaIndicadores);
+                sidebar?.removeEventListener('animationend', aoTerminar);
+                app.classList.remove('saindo-indicadores');
+            };
+            const aoTerminar = (ev) => { if (ev.target === sidebar && ev.animationName === 'ind-barra-alargar') tirar(); };
+            sidebar?.addEventListener('animationend', aoTerminar);
+            window.clearTimeout(timerSaidaIndicadores);
+            timerSaidaIndicadores = window.setTimeout(tirar, 3000);
+        }
+    }
 
     if (tabId === 'monthly') {
         renderActiveSubtab('tab-monthly', 'turma-calendar');

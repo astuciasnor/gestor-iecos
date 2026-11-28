@@ -310,7 +310,6 @@ input[type="date"] { color-scheme: dark; }
 }
 .btn-print:hover { background: var(--primary-light); }
 
-body:has(#tab-weekly.active) .top-bar .print-hint,
 body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
 
 .tab-content { 
@@ -2706,25 +2705,6 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
     cursor: pointer;
 }
 
-.print-hint {
-    font-size: 0.78rem;
-    color: #64748b;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    padding: 4px 10px;
-    margin-right: 10px;
-    white-space: nowrap;
-    line-height: 1.25;
-    text-align: center;
-    cursor: help;
-}
-
-.print-hint strong {
-    color: var(--primary);
-    font-weight: 700;
-}
-
 @media print {
     @page { margin: 0.8cm; size: A4 landscape; }
     
@@ -4135,44 +4115,70 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
     color: #fff;
 }
 
-/* Menu Indicadores (28/11/2026, parte 1 do visual da Agenda do Docente): nesta
-   aba a barra verde do Cardume sai (.em-indicadores, posto pelo switchTab em
-   ui.js) e entra a barra lateral estreita: Ano, Anual/PLs, Unidade e, no Dia a
-   dia da turma, Faculdade e Turmas. Ao lado, as sub-abas com cara de aba. */
+/* Menu Indicadores (28/11/2026): a barra verde do Cardume fica ESTREITA, para a
+   troca de aba nao dar choque (pedido de 28/11/2026, 2a versao). A barra de
+   cima continua igual as outras abas (os botoes no mesmo lugar): no canto dela,
+   na largura de sempre da barra verde, a marca (.topo-marca, no fim do arquivo).
+   Embaixo, a coluna verde estreita (.ind-lateral) com o visual da barra verde:
+   Ano, Anual/PLs, Unidade e, no Dia a dia da turma, Faculdade e Turmas. Ao abrir
+   a aba ela sai da largura de sempre e estreita (animacao curta).
+   .em-indicadores e posto pelo switchTab em ui.js. */
 .app-container.em-indicadores > .sidebar { display: none; }
-.ind-corpo { display: grid; grid-template-columns: 194px minmax(0, 1fr); align-items: start; gap: 14px; } /* 194 = 176 da agenda + 10% (pedido de 28/11/2026) */
+.ind-corpo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 28px; }
 .ind-principal { min-width: 0; }
-/* Presa ao rolar (a aba tem 30px de padding: top -12px = 18px da borda) */
-.ind-lateral { position: sticky; top: -12px; max-height: calc(100vh - 60px - 36px); overflow-y: auto; }
+/* Coluna verde: encosta na barra de cima e na borda esquerda (a aba tem 30px de
+   padding) e fica presa ao rolar; da altura da tela, com rolagem propria. */
+.ind-lateral {
+    position: sticky; top: -30px;
+    display: flex; flex-direction: column; gap: 10px;
+    width: 224px; height: calc(100vh - 48px); margin: -30px 0 -30px -30px;   /* 48px: a barra de cima (alocar-componentes.css) */
+    padding: 16px 16px 20px; overflow-y: auto;
+    background: var(--primary); color: #e3f1e8;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+    animation: ind-estreitar 0.35s ease-out;
+}
+@keyframes ind-estreitar { from { width: var(--sidebar-width); } to { width: 224px; } }
+@media (prefers-reduced-motion: reduce) { .ind-lateral { animation: none; } }
+/* Titulos e campos como os da barra verde (css/sidebar.css) */
+.ind-lat-campo { display: flex; flex-direction: column; gap: 5px; margin: 0; }
+.ind-lat-campo > span, .ind-lat-titulo {
+    color: #cfe6d8; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+}
 .ind-lateral select {
-    width: 100%; height: 34px; padding: 0 8px;
-    border: 1px solid #d7e3dc; border-radius: 10px; background: #fff; color: #173728;
-    font: inherit; font-size: 0.86rem; font-weight: 700;
+    width: 100%; height: 32px; padding: 0 30px 0 10px;
+    appearance: none; -webkit-appearance: none;
+    background: #f7fbf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23164a2c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 12px 8px;
+    border: 1px solid #c6dacd; border-radius: 7px; color: #13261b;
+    font: inherit; font-size: 0.9rem; font-weight: 600;
+    text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
 }
-.ind-lateral select:focus { outline: none; border-color: rgba(0, 78, 40, 0.34); box-shadow: 0 0 0 3px rgba(0, 78, 40, 0.10); }
-.ind-pl-btn {
-    padding: 6px 8px; border: 1px solid #dbe6df; border-radius: 999px;
-    background: #fff; color: #2d4839; font: inherit; font-size: 0.9rem; font-weight: 800; text-align: center;
-    cursor: pointer; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.04);
-    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+.ind-lateral select:hover { border-color: #9cc2ab; }
+.ind-lateral select:focus { outline: none; background-color: #fff; border-color: #2f8a57; box-shadow: 0 0 0 3px rgba(166, 226, 192, 0.6); }
+/* Anual, PL1, PL2... e as turmas: botoes claros sobre o verde; o escolhido, branco */
+.ind-pls, .ind-turmas { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.ind-pls:empty { display: none; }
+.ind-pl-btn, .ind-turma-chip {
+    padding: 7px 8px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 7px;
+    background: rgba(255, 255, 255, 0.06); color: #fff;
+    font: inherit; font-size: 0.9rem; font-weight: 700; text-align: center; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: background-color 0.15s, border-color 0.15s;
 }
-.ind-pl-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08); }
-.ind-pl-btn.is-active {
-    background: var(--primary); border-color: var(--primary); color: #fff; cursor: default;
-    box-shadow: 0 8px 18px rgba(0, 78, 40, 0.20); transform: none;
-}
-.ind-pl-btn:focus-visible, .ind-turma-chip:focus-visible {
-    outline: none; box-shadow: 0 0 0 4px rgba(0, 78, 40, 0.18);
-}
-/* Faculdade e Turmas (so no Dia a dia da turma) */
+.ind-pl-btn { border-radius: 999px; }
+.ind-pl-btn:hover, .ind-turma-chip:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); }
+.ind-pl-btn.is-active, .ind-turma-chip.is-active { background: #fff; border-color: #fff; color: var(--primary); cursor: default; }
+.ind-pl-btn:focus-visible, .ind-turma-chip:focus-visible, .ind-lat-atualizar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Linha fina antes da Unidade e do bloco da Turma (como os titulos da barra verde) */
+.ind-lat-bloco, .ind-lat-turma { padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
 .ind-lat-turma { display: flex; flex-direction: column; gap: 6px; }
 .ind-lat-turma + .ind-lat-turma { padding-top: 0; border-top: 0; }
-.ind-turmas-vazio { color: var(--text-muted); font-size: 0.78rem; font-style: italic; }
+.ind-turmas-vazio { color: #b9d6c5; font-size: 0.78rem; font-style: italic; }
 .ind-lat-atualizar {
-    padding: 7px 8px; border: 1px solid #dbe6f1; border-radius: 10px;
-    background: #f4f9ff; color: #287fd0; font: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    margin-top: 2px; padding: 7px 8px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 7px;
+    background: transparent; color: #e3f1e8; font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer;
 }
-.ind-lat-atualizar:hover { border-color: #b8d8f4; background: #eaf5ff; }
+.ind-lat-atualizar:hover { background: rgba(255, 255, 255, 0.12); }
 
 /* Sub-abas: Carga por docente | Busca componente | Dia a dia do docente | Dia a
    dia da turma. Presas no alto ao rolar, com o Voltar a direita (26/11/2026);
@@ -4185,33 +4191,33 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
 .ind-buscas { flex-wrap: wrap; margin-bottom: 8px; }
 @media print { .ind-corpo { display: block; } }
 
-/* ===== Barra lateral estreita, sub-abas e caixa de busca: comuns a Agenda do
-   Docente (.doc-*, agenda_docente_turma.html) e aos Indicadores (.ind-*, index.html)
-   (28/11/2026). Um lugar so para o visual; o que e de uma tela so (posicao,
-   PLs, selects) fica em css/agenda_docente.css ou no bloco dos Indicadores acima. */
-.doc-lateral, .ind-lateral {
+/* ===== Barra lateral da Agenda do Docente (cartao branco) e, comuns a agenda
+   (.doc-*) e aos Indicadores (.ind-*), as sub-abas e a caixa de busca
+   (28/11/2026). A barra lateral dos Indicadores tem o visual da barra verde do
+   Cardume (bloco "Menu Indicadores" acima). */
+.doc-lateral {
     display: flex; flex-direction: column; gap: 10px;
     padding: 12px 10px; border-radius: 16px;
     background: #fff; border: 1px solid #d7e3dc; box-shadow: 0 16px 40px rgba(14, 35, 24, 0.10);
 }
-.doc-lat-campo, .ind-lat-campo { display: flex; flex-direction: column; gap: 4px; margin: 0; }
-.doc-lat-campo > span, .doc-lat-titulo, .ind-lat-campo > span, .ind-lat-titulo {
+.doc-lat-campo { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.doc-lat-campo > span, .doc-lat-titulo {
     font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #5b7268;
 }
 /* Anual, PL1, PL2... um abaixo do outro, todos da mesma largura */
-.doc-pls, .ind-pls { display: grid; grid-template-columns: 1fr; gap: 6px; }
-.doc-pls:empty, .ind-pls:empty { display: none; }
+.doc-pls { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.doc-pls:empty { display: none; }
 /* Linha fina antes da Unidade / do bloco da Turma */
-.doc-lat-turma, .ind-lat-bloco, .ind-lat-turma { padding-top: 10px; border-top: 1px solid #d7e3dc; }
+.doc-lat-turma { padding-top: 10px; border-top: 1px solid #d7e3dc; }
 /* Turmas: uma abaixo da outra, cartao grande */
-.doc-turmas, .ind-turmas { display: grid; grid-template-columns: 1fr; gap: 6px; }
-.doc-turma-chip, .ind-turma-chip {
+.doc-turmas { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.doc-turma-chip {
     padding: 8px 6px; border: 1px solid #d7e3dc; border-radius: 10px;
     background: #f4f8f5; color: #173728; font: inherit; font-size: 0.9rem; font-weight: 800;
     cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.doc-turma-chip:hover, .ind-turma-chip:hover { border-color: #1c5356; background: #fff; }
-.doc-turma-chip.active, .ind-turma-chip.is-active { background: #1c5356; border-color: #1c5356; color: #fff; cursor: default; }
+.doc-turma-chip:hover { border-color: #1c5356; background: #fff; }
+.doc-turma-chip.active { background: #1c5356; border-color: #1c5356; color: #fff; cursor: default; }
 /* Sub-abas com cara de aba (a ativa cheia, sobre a linha escura) */
 .doc-subabas, #tab-indicadores .ind-subabas { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 3px solid #1c5356; }
 .doc-subaba, #tab-indicadores .ind-subaba {
@@ -4530,24 +4536,25 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
 .dd-estilo-agenda .dd-d.dd-resumo.dd-um { background: #2f9e5b; border-color: #237a46; }
 .dd-estilo-agenda .dd-leg-nao { background: #2f9e5b; }
 
-/* ===== Indicadores: barra de cima no formato da Agenda do Docente (28/11/2026) =====
-   Sem a barra verde, a barra dos menus vira a faixa do cabecalho da agenda
-   (agenda_docente.css, .doc-faixa): arredondada, cor da marca (#1c5356), logo do
-   Cardume a esquerda, os menus em texto claro (o aberto numa pilula branca), a
-   Ajuda contornada e a UFPA no canto direito. Sem Imprimir nem a dica do PDF.
-   So com .em-indicadores (switchTab em ui.js); nas outras abas nada muda. */
+/* ===== Indicadores: a marca no canto da barra de cima (28/11/2026, 3a versao) =====
+   A barra de cima fica igual as outras abas. Sem a barra verde, o canto esquerdo
+   dela ganha a faixa da marca (a cor do cabecalho da barra verde, #1c5356), da
+   MESMA largura da coluna verde estreita (224px): as duas ficam alinhadas e
+   estreitam juntas ao abrir a aba (os botoes deslizam junto). A UFPA vai para a
+   direita, ao lado da Ajuda. Ao sair da aba, a barra verde volta alargando
+   (.saindo-indicadores, posta pelo switchTab em ui.js ate a animacao terminar). */
 .topo-marca, .topo-ufpa { display: none; }
-.app-container.em-indicadores .top-bar {
-    height: 64px; margin: 10px 12px 0; padding: 0 18px;
-    gap: 16px; border: 0; border-radius: 18px;
-    background: #1c5356; box-shadow: 0 16px 40px rgba(14, 35, 24, 0.10);
-}
-/* A aba desce os 74px da faixa (64 + 10 de margem) em vez dos 60 da barra */
-.app-container.em-indicadores #tab-indicadores.tab-content { height: calc(100% - 74px); }
-.app-container.em-indicadores .ind-lateral { max-height: calc(100vh - 74px - 36px); }
 .app-container.em-indicadores .topo-marca {
-    display: block; flex: 0 0 auto; width: auto; height: 48px;
-    /* Bordas esfumadas, como na Agenda do Docente */
+    display: flex; align-items: center;
+    flex: 0 0 224px; align-self: stretch; box-sizing: border-box;
+    margin: 0 20px -1px -20px; padding: 0 14px;   /* -20px: o padding da barra de cima */
+    background: #1c5356; overflow: hidden;
+    animation: ind-marca-estreitar 0.35s ease-out;
+}
+@keyframes ind-marca-estreitar { from { flex-basis: var(--sidebar-width); } to { flex-basis: 224px; } }
+.topo-marca-logo {
+    display: block; width: auto; height: 44px; flex: 0 0 auto;
+    /* Bordas esfumadas, como na barra verde */
     -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
                         linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
     -webkit-mask-composite: source-in;
@@ -4555,24 +4562,21 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
                 linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
     mask-composite: intersect;
 }
-.app-container.em-indicadores .topo-ufpa { display: block; flex: 0 0 auto; width: auto; height: 42px; }
-.app-container.em-indicadores .top-bar .print-hint,
-.app-container.em-indicadores .top-bar .btn-print { display: none; }
-/* Menus dentro da faixa */
-.app-container.em-indicadores .tabs { align-items: center; gap: 4px; }
-.app-container.em-indicadores .tab-btn {
-    height: 40px; padding: 0 14px; border-bottom: 0; border-radius: 12px;
-    background: transparent; color: #d6ebe0;
-}
-.app-container.em-indicadores .tab-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
-.app-container.em-indicadores .tab-btn.active { background: #fff; color: #1c5356; }
-.app-container.em-indicadores .tab-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.app-container.em-indicadores .tab-btn[data-tab="tutorial"] {
-    height: 38px; border: 1.5px solid rgba(255, 255, 255, 0.75); border-radius: 999px;
-    background: transparent; color: #fff;
-}
-.app-container.em-indicadores .tab-btn[data-tab="tutorial"]:hover { background: rgba(255, 255, 255, 0.12); }
+.app-container.em-indicadores .topo-ufpa { display: block; flex: 0 0 auto; width: auto; height: 38px; margin: 0 10px 0 8px; }
 @media (max-width: 1500px) {
-    .app-container.em-indicadores .top-bar { padding: 0 12px; gap: 10px; }
-    .app-container.em-indicadores .tab-btn { padding: 0 10px; }
+    .app-container.em-indicadores .topo-marca { margin: 0 12px -1px -12px; }   /* padding da barra: 12px */
+}
+/* Volta para outra aba: a barra verde sai dos 224px e alarga ate a largura de
+   sempre; o que esta dentro dela aparece aos poucos (nao fica espremido). */
+.app-container.saindo-indicadores > .sidebar { overflow: hidden; animation: ind-barra-alargar 0.55s ease-out; }   /* volta mais lenta que a ida (pedido de 28/11/2026) */
+.app-container.saindo-indicadores > .sidebar > * { animation: ind-aparecer 0.55s ease-in; }
+@keyframes ind-barra-alargar {
+    from { width: 224px; min-width: 224px; }
+    to { width: var(--sidebar-width); min-width: var(--sidebar-width); }
+}
+@keyframes ind-aparecer { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+    .app-container.em-indicadores .topo-marca,
+    .app-container.saindo-indicadores > .sidebar,
+    .app-container.saindo-indicadores > .sidebar > * { animation: none; }
 }

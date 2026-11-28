@@ -10,14 +10,14 @@
         // Vai para o aviso antes de carregar o programa. A agenda publica nao passa por aqui.
         if (/\.github\.io$/i.test(location.hostname)) location.replace('mudou.html');
     </script>
-    <link rel="stylesheet" href="css/style.css?v=202611281930">
+    <link rel="stylesheet" href="css/style.css?v=202611282031">
     <!-- Redesenho da aba Alocar Componentes (por partes); carrega depois do style.css -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="css/alocar-componentes.css?v=202611281930">
-    <link rel="stylesheet" href="css/ajuda.css?v=202611281930">
-    <link rel="stylesheet" href="css/montar-estagio.css?v=202611281930">
+    <link rel="stylesheet" href="css/alocar-componentes.css?v=202611282031">
+    <link rel="stylesheet" href="css/ajuda.css?v=202611282031">
+    <link rel="stylesheet" href="css/montar-estagio.css?v=202611282031">
 
     <style>
         :root {
@@ -349,7 +349,7 @@
         }
     </style>
     <!-- Visual da barra lateral: depois de todos os estilos, so vale dentro de .sidebar -->
-    <link rel="stylesheet" href="css/sidebar.css?v=202611281930">
+    <link rel="stylesheet" href="css/sidebar.css?v=202611282031">
 </head>
 
 <body>
@@ -667,13 +667,15 @@
         <main class="content">
 
             <header class="top-bar no-print">
-                <!-- 28/11/2026: nos Indicadores a barra verde sai e esta barra vira a faixa do
-                     cabecalho da Agenda do Docente: logo do Cardume a esquerda, os menus, a
-                     UFPA no canto direito (sem Imprimir). Nas outras abas, as duas logos ficam
-                     escondidas (a marca esta na barra verde). -->
-                <img class="topo-marca" src="img/cardume_agenda_1x.png"
-                    srcset="img/cardume_agenda_1x.png 1x, img/cardume_agenda_2x.png 2x"
-                    alt="Cardume – Planejador Acadêmico" width="300" height="84">
+                <!-- 28/11/2026: nos Indicadores a barra verde fica estreita e a marca vem para o
+                     canto desta barra, da mesma largura (alinhada com a barra verde); a UFPA vai
+                     para a direita, ao lado da Ajuda. Nas outras abas as duas ficam escondidas
+                     (a marca esta na barra verde). -->
+                <div class="topo-marca">
+                    <img class="topo-marca-logo" src="img/cardume_agenda_1x.png"
+                        srcset="img/cardume_agenda_1x.png 1x, img/cardume_agenda_2x.png 2x"
+                        alt="Cardume – Planejador Acadêmico" width="300" height="84">
+                </div>
                 <nav class="tabs" role="tablist" aria-label="Se&ccedil;&otilde;es do planejador" style="flex-grow: 1;">
                     <button type="button" class="tab-btn tab-btn--oferta active" data-tab="weekly" id="tabbtn-weekly" role="tab" aria-controls="tab-weekly" aria-selected="true" tabindex="0">Alocar Componentes</button>
                     <button type="button" class="tab-btn tab-btn--oferta" data-tab="list" id="tabbtn-list" role="tab" aria-controls="tab-list" aria-selected="false" tabindex="-1">Lista de Ofertas</button>
@@ -683,12 +685,13 @@
                     <button type="button" class="tab-btn" data-tab="indicadores" id="tabbtn-indicadores" role="tab" aria-controls="tab-indicadores" aria-selected="false" tabindex="-1">Indicadores</button>
                     <button type="button" class="tab-btn" data-tab="tutorial" id="tabbtn-tutorial" role="tab" aria-controls="tab-tutorial" aria-selected="false" tabindex="-1"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Ajuda</button>
                 </nav>
-
-                <span class="print-hint no-print" title="A 'Microsoft Print to PDF' sai em retrato. Use 'Salvar como PDF' para sair em paisagem automaticamente.">💡 Para PDF em paisagem,<br>use <strong>“Salvar como PDF”</strong></span>
-                <button onclick="window.print()" class="btn-print" title="Dica: no diálogo de impressão escolha 'Salvar como PDF' para sair em paisagem (a 'Microsoft Print to PDF' sai em retrato).">🖨️ Imprimir</button>
                 <img class="topo-ufpa" src="img/ufpa_sidebar_1x.png"
                     srcset="img/ufpa_sidebar_1x.png 1x, img/ufpa_sidebar_2x.png 2x, img/ufpa_sidebar_3x.png 3x"
                     alt="UFPA" title="Universidade Federal do Pará" width="40" height="50">
+
+                <!-- 28/11/2026: a dica "Para PDF em paisagem, use Salvar como PDF" saiu daqui;
+                     esta em Ajuda > Arquivos > Imprimir e PDF (e no title do Imprimir). -->
+                <button onclick="window.print()" class="btn-print" title="Dica: no diálogo de impressão escolha 'Salvar como PDF' para sair em paisagem (a 'Microsoft Print to PDF' sai em retrato). Mais em Ajuda › Arquivos.">🖨️ Imprimir</button>
             </header>
 
             <div id="feedback-msg" class="feedback hidden"></div>
@@ -1599,7 +1602,7 @@
                             <article class="aj-cartao aj-cartao--largo">
                                 <h3><span aria-hidden="true">🧭</span> Indicadores: barra lateral e atalhos</h3>
                                 <ul class="aj-lista aj-lista--2col">
-                                    <li>No menu <b>Indicadores</b> a barra verde sai e entra a <b>barra lateral estreita</b>: <b>Ano</b>, <b>Anual</b> ou um PL (<b>PL1</b> a <b>PL4</b>) e a <b>Unidade</b>. No Dia a dia da turma, também a <b>Faculdade / Curso</b> e as <b>Turmas</b>. Ao voltar para outro menu, a barra verde volta.</li>
+                                    <li>No menu <b>Indicadores</b> a barra verde <b>fica estreita</b> e mostra só os filtros: <b>Ano</b>, <b>Anual</b> ou um PL (<b>PL1</b> a <b>PL4</b>) e a <b>Unidade</b>. No Dia a dia da turma, também a <b>Faculdade / Curso</b> e as <b>Turmas</b>. Ao voltar para outro menu, ela volta à largura de sempre.</li>
                                     <li><b>Cada sub-aba lembra o seu PL</b>: dá para olhar a turma no PL2 e o docente no PL4 sem perder o lugar. Ao abrir, o Dia a dia do docente, o Dia a dia da turma e a Busca componente ficam no <b>PL do momento</b> (o que está em curso; senão, o próximo); a Carga por docente, no <b>Anual</b>. Trocar o ano volta todas para Anual.</li>
                                     <li><b>Atalhos</b>: nome do docente → Dia a dia do docente (no PL do quadro em que o nome estava); nome da turma ou clique numa componente → Dia a dia da turma, com a componente em destaque; <b>↗</b> → Busca componente. O botão <b>← Voltar</b>, ao lado das sub-abas, volta para a tela de antes.</li>
                                     <li>Os Indicadores <b>só mostram</b>: para mudar, use <b>✎</b> (Ir para a oferta), que abre a componente na <b>Lista de ofertas</b>. Os mesmos quadros (Dia a dia do docente e da turma, Buscar componente) estão na <b>Agenda do Docente</b>, para os professores, com o que está publicado; a <b>Carga por docente</b> (todos os docentes numa tabela) existe só aqui, para os coordenadores.</li>
@@ -1735,7 +1738,7 @@
                                 <h3><span aria-hidden="true">🖨️</span> Imprimir e PDF</h3>
                                 <ul class="aj-lista">
                                     <li>O botão <b>Imprimir</b> (no topo) imprime a aba aberta.</li>
-                                    <li>Para PDF em paisagem, escolha a impressora <b>“Salvar como PDF”</b>. A <em>Microsoft Print to PDF</em> sai em retrato.</li>
+                                    <li>Para PDF em <b>paisagem</b>, escolha a impressora <b>“Salvar como PDF”</b>. A <em>Microsoft Print to PDF</em> sai em retrato. (Esta dica ficava ao lado do Imprimir, no topo.)</li>
                                 </ul>
                             </article>
                         </div>
@@ -1745,7 +1748,7 @@
         </main>
     </div>
 
-    <script type="module" src="js/main.js?v=202611281930"></script>
+    <script type="module" src="js/main.js?v=202611282031"></script>
 </body>
 
 </html>
