@@ -13,16 +13,16 @@
 // "Voltar". O Indicadores so le; mudar e na Lista de ofertas.
 // 28/11/2026: barra lateral estreita (Ano, Anual/PLs, Unidade, Faculdade, Turmas)
 // e quadros com o visual da Agenda do Docente; cada sub-aba lembra o seu PL.
-import { UNIDADE_PADRAO } from './unidades.mjs?v=202611282036';
-import { escapeHtml as esc } from './texto.mjs?v=202611282036';
-import { store } from './store.js?v=202611282036';
-import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaLabel, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611282036';
-import { formatDateBR } from './date_utils_ui.js?v=202611282036';
-import { cargaPorDocente, ordenarLinhas, SEM_DOCENTE, chaveComponente, nomesDasComponentes, semSufixoCH } from './indicadores.mjs?v=202611282036';
-import { getCalendarEvents } from './calendar.js?v=202611282036';
-import { withPlanContext } from './calendarios_ui.js?v=202611282036';
-import { fmtCH, focarDiaDoQuadro, DICA_MOUSE, entradaDias, montarQuadrosDias, textoSobrecarga, corDoQuadro } from './quadro_dias.mjs?v=202611282036';
-import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, feriadosDoQuadro, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, tabelaDaComponenteHtml, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611282036';
+import { UNIDADE_PADRAO } from './unidades.mjs?v=202611282044';
+import { escapeHtml as esc } from './texto.mjs?v=202611282044';
+import { store } from './store.js?v=202611282044';
+import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaLabel, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611282044';
+import { formatDateBR } from './date_utils_ui.js?v=202611282044';
+import { cargaPorDocente, ordenarLinhas, SEM_DOCENTE, chaveComponente, nomesDasComponentes, semSufixoCH } from './indicadores.mjs?v=202611282044';
+import { getCalendarEvents } from './calendar.js?v=202611282044';
+import { withPlanContext } from './calendarios_ui.js?v=202611282044';
+import { fmtCH, focarDiaDoQuadro, DICA_MOUSE, entradaDias, montarQuadrosDias, textoSobrecarga, corDoQuadro } from './quadro_dias.mjs?v=202611282044';
+import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, feriadosDoQuadro, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, tabelaDaComponenteHtml, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611282044';
 
 const VALIDADE_MS = 2 * 60 * 1000; // depois disso, abrir o menu busca de novo
 
@@ -680,14 +680,23 @@ function desenharTurma(alvo, resumo) {
     const planos = planosDaUnidade();
     const rotuloPeriodo = rotuloDoPeriodo();
 
-    // Botoes das turmas (barra lateral, um abaixo do outro).
+    // Botoes das turmas (barra verde): uma coluna por curso, na ordem do cadastro
+    // (EP, CB, CN; pedido de 28/11/2026). As turmas ja vem em ordem de curso.
     const turmas = turmasDosPlanos(planos, estado.turmaCurso);
     if (!turmas.some((t) => t.id === estado.turma)) { estado.turma = ''; estado.turmaDestaque = ''; }
     const box = document.getElementById('ind-turmas');
     if (box) {
+        const colunas = [];
+        turmas.forEach((t) => {
+            const ultima = colunas[colunas.length - 1];
+            if (ultima && ultima.curso === t.curso) ultima.turmas.push(t);
+            else colunas.push({ curso: t.curso, turmas: [t] });
+        });
+        const botao = (t) => `<button type="button" class="ind-turma-chip${t.id === estado.turma ? ' is-active' : ''}" data-turma="${esc(t.id)}" aria-pressed="${t.id === estado.turma}"
+                title="${esc([t.rotulo, t.turno, t.campus].filter(Boolean).join(' · '))}">${esc(t.rotulo)}</button>`;
+        box.style.gridTemplateColumns = `repeat(${Math.max(colunas.length, 1)}, minmax(0, 1fr))`;
         box.innerHTML = turmas.length
-            ? turmas.map((t) => `<button type="button" class="ind-turma-chip${t.id === estado.turma ? ' is-active' : ''}" data-turma="${esc(t.id)}" aria-pressed="${t.id === estado.turma}"
-                title="${esc([t.rotulo, t.turno, t.campus].filter(Boolean).join(' · '))}">${esc(t.rotulo)}</button>`).join('')
+            ? colunas.map((c) => `<div class="ind-turmas-curso" role="group" aria-label="${esc(nomeDoCurso(c.curso) || c.curso)}">${c.turmas.map(botao).join('')}</div>`).join('')
             : '<span class="ind-turmas-vazio">nenhuma turma com horário neste período</span>';
     }
 

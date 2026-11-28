@@ -4127,8 +4127,9 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
 .ind-pls { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
 .ind-pls-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .ind-pls-grade:empty { display: none; }
-/* Turmas: varias por linha */
-.ind-turmas { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+/* Turmas: uma coluna por curso (EP, CB, CN; o numero de colunas vem do JS) */
+.ind-turmas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: start; }
+.ind-turmas-curso { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 /* Botoes claros sobre o verde; o escolhido, branco */
 .ind-pl-btn, .ind-turma-chip {
     height: 34px; padding: 0 8px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 7px;
