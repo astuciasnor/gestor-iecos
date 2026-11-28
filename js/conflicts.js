@@ -1,5 +1,5 @@
-import { normalizeConflictSlotLabel } from './horarios.mjs?v=202611281848';
-import { sortUniqueIsoDates, normalizeShiftKey, slotLabelsOverlap } from './academic_rules.mjs?v=202611281848';
+import { normalizeConflictSlotLabel } from './horarios.mjs?v=202611281906';
+import { sortUniqueIsoDates, normalizeShiftKey, slotLabelsOverlap } from './academic_rules.mjs?v=202611281906';
 
 function addPairConflictEntry(targetMap, key, entry) {
   if (!targetMap.has(key)) {

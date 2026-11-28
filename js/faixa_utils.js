@@ -1,11 +1,11 @@
-import { store } from './store.js?v=202611281848';
-import { getCalendarEvents, regrasDoEstagioNoDia } from './calendar.js?v=202611281848';
-import { mapSlotToTurno } from './turns.js?v=202611281848';
-import { addDaysISO, timeToMinutes, toISODate } from './date_utils_ui.js?v=202611281848';
-import { normalizeConflictSlotLabel } from './turno_helpers.js?v=202611281848';
-import { isPriorityRegularAllocation } from './allocation_helpers.js?v=202611281848';
-import { datasFeriadoDaTurma } from './feriados.mjs?v=202611281848';
-import { computeRemainingFractionalHours, generateAllocationOccurrences, validateOccurrenceWithinSemesterBounds } from './academic_rules.mjs?v=202611281848';
+import { store } from './store.js?v=202611281906';
+import { getCalendarEvents, regrasDoEstagioNoDia } from './calendar.js?v=202611281906';
+import { mapSlotToTurno } from './turns.js?v=202611281906';
+import { addDaysISO, timeToMinutes, toISODate } from './date_utils_ui.js?v=202611281906';
+import { normalizeConflictSlotLabel } from './turno_helpers.js?v=202611281906';
+import { isPriorityRegularAllocation } from './allocation_helpers.js?v=202611281906';
+import { datasFeriadoDaTurma } from './feriados.mjs?v=202611281906';
+import { computeRemainingFractionalHours, generateAllocationOccurrences, validateOccurrenceWithinSemesterBounds } from './academic_rules.mjs?v=202611281906';
 
 // Horario da componente em edicao que nao gera choque (estagio, js/estagio.mjs).
 // date: dia da aula, para achar a faixa (campo/encontro). candidatoSemChoque

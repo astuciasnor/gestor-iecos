@@ -1,10 +1,10 @@
-import { addDaysISO as shiftISODate, sortUniqueIsoDates } from './datas.mjs?v=202611281848';
-import { timeToMinutesSafe, normalizeDayList, normalizeSlotList, normalizeDrawnSlotsByDay, buildDrawnSlotsByDay as buildDrawnSlotsMap } from './horarios.mjs?v=202611281848';
-import { normalizeKeyPart, normalizeKeyPart as normalizeTeacherKey } from './texto.mjs?v=202611281848';
-import { store } from './store.js?v=202611281848';
-import { getCalendarEvents } from './calendar.js?v=202611281848';
-import { detectTeacherConflicts } from './conflicts.js?v=202611281848';
-import { filterExportableAllocations, getTeacherActiveShifts } from './academic_rules.mjs?v=202611281848';
+import { addDaysISO as shiftISODate, sortUniqueIsoDates } from './datas.mjs?v=202611281906';
+import { timeToMinutesSafe, normalizeDayList, normalizeSlotList, normalizeDrawnSlotsByDay, buildDrawnSlotsByDay as buildDrawnSlotsMap } from './horarios.mjs?v=202611281906';
+import { normalizeKeyPart, normalizeKeyPart as normalizeTeacherKey } from './texto.mjs?v=202611281906';
+import { store } from './store.js?v=202611281906';
+import { getCalendarEvents } from './calendar.js?v=202611281906';
+import { detectTeacherConflicts } from './conflicts.js?v=202611281906';
+import { filterExportableAllocations, getTeacherActiveShifts } from './academic_rules.mjs?v=202611281906';
 
 function ensureExecutionEntry(maps, allocId) {
     if (!allocId) return;

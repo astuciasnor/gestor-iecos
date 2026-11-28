@@ -8,11 +8,11 @@ import {
   readJsonStorage,
   upsertPlanIndexEntry,
   writeJsonStorage
-} from './plan_storage.js?v=202611281848';
-import { generateUUID } from './utils.js?v=202611281848';
-import { buildQuadroConversionMap, convertAllocationQuadro } from './quadro_horario.mjs?v=202611281848';
+} from './plan_storage.js?v=202611281906';
+import { generateUUID } from './utils.js?v=202611281906';
+import { buildQuadroConversionMap, convertAllocationQuadro } from './quadro_horario.mjs?v=202611281906';
 
-import { normalizeTurnoKey, getHorariosByTurno } from './turns.js?v=202611281848';
+import { normalizeTurnoKey, getHorariosByTurno } from './turns.js?v=202611281906';
 
 export function normalizeLoadedAllocation(alloc) {
   if (!alloc || typeof alloc !== 'object') return alloc;

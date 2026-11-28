@@ -13,16 +13,16 @@
 // "Voltar". O Indicadores so le; mudar e na Lista de ofertas.
 // 28/11/2026: barra lateral estreita (Ano, Anual/PLs, Unidade, Faculdade, Turmas)
 // e quadros com o visual da Agenda do Docente; cada sub-aba lembra o seu PL.
-import { UNIDADE_PADRAO } from './unidades.mjs?v=202611281848';
-import { escapeHtml as esc } from './texto.mjs?v=202611281848';
-import { store } from './store.js?v=202611281848';
-import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaLabel, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611281848';
-import { formatDateBR } from './date_utils_ui.js?v=202611281848';
-import { cargaPorDocente, ordenarLinhas, SEM_DOCENTE, chaveComponente, nomesDasComponentes, semSufixoCH } from './indicadores.mjs?v=202611281848';
-import { getCalendarEvents } from './calendar.js?v=202611281848';
-import { withPlanContext } from './calendarios_ui.js?v=202611281848';
-import { fmtCH, focarDiaDoQuadro, DICA_MOUSE, entradaDias, montarQuadrosDias, textoSobrecarga, corDoQuadro } from './quadro_dias.mjs?v=202611281848';
-import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, feriadosDoQuadro, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, tabelaDaComponenteHtml, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611281848';
+import { UNIDADE_PADRAO } from './unidades.mjs?v=202611281906';
+import { escapeHtml as esc } from './texto.mjs?v=202611281906';
+import { store } from './store.js?v=202611281906';
+import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaLabel, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611281906';
+import { formatDateBR } from './date_utils_ui.js?v=202611281906';
+import { cargaPorDocente, ordenarLinhas, SEM_DOCENTE, chaveComponente, nomesDasComponentes, semSufixoCH } from './indicadores.mjs?v=202611281906';
+import { getCalendarEvents } from './calendar.js?v=202611281906';
+import { withPlanContext } from './calendarios_ui.js?v=202611281906';
+import { fmtCH, focarDiaDoQuadro, DICA_MOUSE, entradaDias, montarQuadrosDias, textoSobrecarga, corDoQuadro } from './quadro_dias.mjs?v=202611281906';
+import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, feriadosDoQuadro, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, tabelaDaComponenteHtml, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611281906';
 
 const VALIDADE_MS = 2 * 60 * 1000; // depois disso, abrir o menu busca de novo
 
