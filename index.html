@@ -10,14 +10,14 @@
         // Vai para o aviso antes de carregar o programa. A agenda publica nao passa por aqui.
         if (/\.github\.io$/i.test(location.hostname)) location.replace('mudou.html');
     </script>
-    <link rel="stylesheet" href="css/style.css?v=202611281915">
+    <link rel="stylesheet" href="css/style.css?v=202611281930">
     <!-- Redesenho da aba Alocar Componentes (por partes); carrega depois do style.css -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="css/alocar-componentes.css?v=202611281915">
-    <link rel="stylesheet" href="css/ajuda.css?v=202611281915">
-    <link rel="stylesheet" href="css/montar-estagio.css?v=202611281915">
+    <link rel="stylesheet" href="css/alocar-componentes.css?v=202611281930">
+    <link rel="stylesheet" href="css/ajuda.css?v=202611281930">
+    <link rel="stylesheet" href="css/montar-estagio.css?v=202611281930">
 
     <style>
         :root {
@@ -349,7 +349,7 @@
         }
     </style>
     <!-- Visual da barra lateral: depois de todos os estilos, so vale dentro de .sidebar -->
-    <link rel="stylesheet" href="css/sidebar.css?v=202611281915">
+    <link rel="stylesheet" href="css/sidebar.css?v=202611281930">
 </head>
 
 <body>
@@ -1126,11 +1126,11 @@
                     <div class="ind-principal">
                         <div class="ind-subabas no-print" role="tablist" aria-label="Tipos de indicador">
                             <button type="button" class="ind-subaba is-ativa" data-subaba="carga" role="tab" aria-selected="true">Carga por docente</button>
-                            <!-- 28/11/2026: Busca componente logo depois da Carga; Dia a dia do docente e
-                                 Dia a dia da turma lado a lado (os mesmos nomes da Agenda do Docente). -->
-                            <button type="button" class="ind-subaba" data-subaba="componente" role="tab" aria-selected="false">Busca componente</button>
+                            <!-- 28/11/2026: Dia a dia do docente, Dia a dia da turma e, no fim, Busca
+                                 componente (a mesma ordem da Agenda do Docente). -->
                             <button type="button" class="ind-subaba" data-subaba="dias" role="tab" aria-selected="false">Dia a dia do docente</button>
                             <button type="button" class="ind-subaba" data-subaba="turma" role="tab" aria-selected="false">Dia a dia da turma</button>
+                            <button type="button" class="ind-subaba" data-subaba="componente" role="tab" aria-selected="false">Busca componente</button>
                             <!-- Volta para a tela de antes de um atalho (Componente > Turma > Docente...). -->
                             <button type="button" id="btn-ind-voltar" class="ind-voltar hidden"></button>
                         </div>
@@ -1618,6 +1618,16 @@
                             </article>
 
                             <article class="aj-cartao aj-cartao--largo">
+                                <h3><span aria-hidden="true">🏫</span> Indicadores › Dia a dia da turma</h3>
+                                <ul class="aj-lista aj-lista--2col">
+                                    <li>Na barra lateral, escolha a <b>Unidade</b>, a <b>Faculdade / Curso</b> (ou Todos) e clique numa <b>turma</b>: aparecem só as turmas com horário no período escolhido. No <b>Anual</b>, um quadro por PL.</li>
+                                    <li>Cada linha é uma componente da turma, na ordem de início. Embaixo do nome: o(s) docente(s) e depois subturma, CH, dias, horário e datas (início–fim).</li>
+                                    <li><b>Clique no nome</b> da componente para destacá-la (as outras ficam mais claras); de novo, tira o destaque. <b>↗</b>: em quais turmas e PLs ela é dada. <b>✎</b>: abre na Lista de ofertas, para Editar ou Trocar.</li>
+                                    <li>Bom para ver a turma inteira de uma vez: quem dá antes, depois e junto, e se dá para trocar a ordem. Numa turma não há Sobrecarga diária (manhã e tarde no mesmo dia são normais).</li>
+                                </ul>
+                            </article>
+
+                            <article class="aj-cartao aj-cartao--largo">
                                 <h3><span aria-hidden="true">🔎</span> Indicadores › Busca componente</h3>
                                 <ul class="aj-lista aj-lista--2col">
                                     <li>Digite o nome da componente (sem se preocupar com acento) e escolha na lista: aparece <b>quem dá</b>, em <b>qual turma</b> e em <b>qual PL</b>, com a CH, o início, o fim e os dias e horário. Componente dividida: a parte de cada docente.</li>
@@ -1626,16 +1636,6 @@
                                     <li><b>✎ Ir para a oferta</b>: abre o PL, o curso e a turma na barra lateral e mostra a componente <b>piscando</b> na Lista de ofertas, para Editar ou Trocar. Se houver uma componente desenhada na grade e não salva, o Cardume pergunta antes. PL que já terminou: <i>PL encerrado</i>, sem atalho.</li>
                                 </ul>
                                 <img class="aj-print" src="img/instrucoes/componente-turma.png" width="1000" height="408" alt="Indicadores › Busca componente: tabela com três ofertas de Matemática Básica e, embaixo, o quadro da turma CN2027_BL1 com a componente em destaque" loading="lazy">
-                            </article>
-
-                            <article class="aj-cartao aj-cartao--largo">
-                                <h3><span aria-hidden="true">🏫</span> Indicadores › Dia a dia da turma</h3>
-                                <ul class="aj-lista aj-lista--2col">
-                                    <li>Na barra lateral, escolha a <b>Unidade</b>, a <b>Faculdade / Curso</b> (ou Todos) e clique numa <b>turma</b>: aparecem só as turmas com horário no período escolhido. No <b>Anual</b>, um quadro por PL.</li>
-                                    <li>Cada linha é uma componente da turma, na ordem de início. Embaixo do nome: o(s) docente(s) e depois subturma, CH, dias, horário e datas (início–fim).</li>
-                                    <li><b>Clique no nome</b> da componente para destacá-la (as outras ficam mais claras); de novo, tira o destaque. <b>↗</b>: em quais turmas e PLs ela é dada. <b>✎</b>: abre na Lista de ofertas, para Editar ou Trocar.</li>
-                                    <li>Bom para ver a turma inteira de uma vez: quem dá antes, depois e junto, e se dá para trocar a ordem. Numa turma não há Sobrecarga diária (manhã e tarde no mesmo dia são normais).</li>
-                                </ul>
                             </article>
                         </div>
                     </div>
@@ -1675,6 +1675,19 @@
                                     <span id="agenda-publica-feedback" class="aj-copiar-ok">&nbsp;</span>
                                 </div>
                                 <p class="aj-nota">O QR code da agenda (<code>img/qrcode_agenda_publica.png</code>) leva a este endereço.</p>
+                            </article>
+
+                            <article class="aj-cartao aj-cartao--destaque">
+                                <h3><span aria-hidden="true">👩‍🏫</span> Endereço da Agenda do Docente</h3>
+                                <p class="aj-url"><a href="https://cardume.iecos.ufpa.br/agenda_docente_turma.html" target="_blank" rel="noopener">https://cardume.iecos.ufpa.br/agenda_docente_turma.html</a></p>
+                                <div class="aj-copiar">
+                                    <button type="button" class="aj-btn"
+                                        data-copy-text="https://cardume.iecos.ufpa.br/agenda_docente_turma.html"
+                                        data-copy-feedback-target="agenda-docente-feedback"
+                                        data-copy-success-label="URL copiada">Copiar o endereço</button>
+                                    <span id="agenda-docente-feedback" class="aj-copiar-ok">&nbsp;</span>
+                                </div>
+                                <p class="aj-nota">Para enviar aos <b>professores</b>: o Dia a dia do Docente, o Dia a dia da Turma e o Buscar Componente, com o que está publicado (no computador). O endereço antigo, <code>agenda_docente.html</code>, leva para este.</p>
                             </article>
                         </div>
                     </div>
@@ -1732,7 +1745,7 @@
         </main>
     </div>
 
-    <script type="module" src="js/main.js?v=202611281915"></script>
+    <script type="module" src="js/main.js?v=202611281930"></script>
 </body>
 
 </html>

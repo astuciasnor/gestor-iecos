@@ -3,16 +3,16 @@
 // O navegador continua guardando uma copia (cache) de cada plano; este modulo
 // carrega o plano ativo do servidor, envia as alteracoes do curso do usuario e
 // recebe as alteracoes dos outros cursos (tempo real ou consulta periodica).
-import { store } from './store.js?v=202611281915';
-import { buildTurmaParaCursoMap } from './serialization.js?v=202611281915';
-import { readJsonStorage, writeJsonStorage } from './plan_storage.js?v=202611281915';
-import { resolveBackendMode } from './backend_config.js?v=202611281915';
+import { store } from './store.js?v=202611281930';
+import { buildTurmaParaCursoMap } from './serialization.js?v=202611281930';
+import { readJsonStorage, writeJsonStorage } from './plan_storage.js?v=202611281930';
+import { resolveBackendMode } from './backend_config.js?v=202611281930';
 import {
   computePushPlan,
   reconcileAllocations,
   buildSyncedMap,
   getAllocationCurso
-} from './sync_diff.mjs?v=202611281915';
+} from './sync_diff.mjs?v=202611281930';
 
 const SYNCED_PREFIX = 'cardume_sync_v1::';
 const BACKUP_PREFIX = 'cardume_backup_v1::';
@@ -48,8 +48,8 @@ let onStatus = () => {};
 export async function connect() {
   if (servidor) return;
   servidor = resolveBackendMode() === 'ufpa'
-    ? await import('./remoto_ufpa.js?v=202611281915')
-    : await import('./remoto_supabase.js?v=202611281915');
+    ? await import('./remoto_ufpa.js?v=202611281930')
+    : await import('./remoto_supabase.js?v=202611281930');
   await servidor.connect();
 }
 

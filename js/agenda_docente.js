@@ -5,13 +5,13 @@
 // fica a agenda dos alunos e o que e comum (publicacoes, Dia a dia do Docente).
 // agenda_publica.js chama iniciarAgendaDocente() com o estado e as funcoes dela
 // que este arquivo usa (ctx); o resto e o mesmo codigo de antes.
-import { UNIDADE_PADRAO } from './unidades.mjs?v=202611281915';
-import { escapeHtml } from './texto.mjs?v=202611281915';
-import { store } from './store.js?v=202611281915';
-import { fmtCH } from './quadro_dias.mjs?v=202611281915';
-import { getCursoSiglaDaTurma, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611281915';
-import { chaveComponente, nomesDasComponentes } from './indicadores.mjs?v=202611281915';
-import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, tabelaDaComponenteHtml, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611281915';
+import { UNIDADE_PADRAO } from './unidades.mjs?v=202611281930';
+import { escapeHtml } from './texto.mjs?v=202611281930';
+import { store } from './store.js?v=202611281930';
+import { fmtCH } from './quadro_dias.mjs?v=202611281930';
+import { getCursoSiglaDaTurma, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611281930';
+import { chaveComponente, nomesDasComponentes } from './indicadores.mjs?v=202611281930';
+import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, tabelaDaComponenteHtml, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611281930';
 
 // ===== Ligacao com agenda_publica.js =====
 // ctx: { state, els, modoDocente, antesDeDesenhar, definirQuadros, quadros, pubDaKey,
