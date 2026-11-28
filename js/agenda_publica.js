@@ -1,19 +1,19 @@
-import { UNIDADE_PADRAO, unidadeDoCurso } from './unidades.mjs?v=202611281759';
-import { escapeHtml } from './texto.mjs?v=202611281759';
-import { store, normalizeLoadedAllocation } from './store.js?v=202611281759';
-import { getTurnoLetter } from './turns.js?v=202611281759';
-import { getCalendarEvents } from './calendar.js?v=202611281759';
-import { resolveActiveAcademicPeriod } from './academic_rules.mjs?v=202611281759';
-import { buildMonthMarkers, summarizeTeacherPeriod } from './resumo_docente.mjs?v=202611281759';
-import { resolveBackendMode, UFPA_API_URL } from './backend_config.js?v=202611281759';
-import { filtrarDocentes, UNIDADES } from './docente_nomes.mjs?v=202611281759';
-import { nomeComSubturma, sufixoSubturma } from './subturmas.mjs?v=202611281759';
-import { feriadosDaTurma } from './feriados.mjs?v=202611281759';
-import { chOrientadorDaOferta } from './estagio.mjs?v=202611281759';
-import { focarDiaDoQuadro, DICA_MOUSE, entradaDias, fmtCH, montarQuadrosDias, textoSobrecarga } from './quadro_dias.mjs?v=202611281759';
-import { getCursoSiglaDaTurma, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611281759';
-import { chaveComponente, nomesDasComponentes, SEM_DOCENTE } from './indicadores.mjs?v=202611281759';
-import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611281759';
+import { UNIDADE_PADRAO, unidadeDoCurso } from './unidades.mjs?v=202611281821';
+import { escapeHtml } from './texto.mjs?v=202611281821';
+import { store, normalizeLoadedAllocation } from './store.js?v=202611281821';
+import { getTurnoLetter } from './turns.js?v=202611281821';
+import { getCalendarEvents } from './calendar.js?v=202611281821';
+import { resolveActiveAcademicPeriod } from './academic_rules.mjs?v=202611281821';
+import { buildMonthMarkers, summarizeTeacherPeriod } from './resumo_docente.mjs?v=202611281821';
+import { resolveBackendMode, UFPA_API_URL } from './backend_config.js?v=202611281821';
+import { filtrarDocentes, UNIDADES } from './docente_nomes.mjs?v=202611281821';
+import { nomeComSubturma, sufixoSubturma } from './subturmas.mjs?v=202611281821';
+import { feriadosDaTurma } from './feriados.mjs?v=202611281821';
+import { chOrientadorDaOferta } from './estagio.mjs?v=202611281821';
+import { focarDiaDoQuadro, DICA_MOUSE, entradaDias, fmtCH, montarQuadrosDias, textoSobrecarga } from './quadro_dias.mjs?v=202611281821';
+import { getCursoSiglaDaTurma, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611281821';
+import { chaveComponente, nomesDasComponentes } from './indicadores.mjs?v=202611281821';
+import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, tabelaDaComponenteHtml, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611281821';
 
 const collator = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 const PUBLIC_ASSET_VERSION = '20261028a';
@@ -582,12 +582,6 @@ function ligarBuscaComponente() {
     });
 }
 
-function docentesDaOfertaHtml(oferta) {
-    if (!oferta.docentes.length) return `<span class="ind-sem-docente">${escapeHtml(SEM_DOCENTE)} (sem docente)</span>`;
-    const dividida = oferta.docentes.length > 1;
-    return oferta.docentes.map((d) => `${nomeDocenteNaTurma(d)}${dividida ? ` <span class="ind-comp-parte">(${fmtCH(d.ch) || 0}h)</span>` : ''}`).join('<br>');
-}
-
 function renderComponenteDocente() {
     fecharSlotLens(true);
     fecharDayLens(true);
@@ -631,37 +625,19 @@ function renderComponenteDocente() {
         `${linhas.length} oferta${linhas.length === 1 ? '' : 's'} · ${turmas.size} turma${turmas.size === 1 ? '' : 's'} · ${docentes.size} docente${docentes.size === 1 ? '' : 's'}`,
         '<span class="pub-dias-dica">Clique numa linha para ver a turma; no nome do docente, o Dia a dia dele.</span>'
     ].join(' &nbsp;|&nbsp; ');
-    const corpo = linhas.map((l, i) => {
-        const horario = [l.dias, `${l.turnos} ${l.horario}`.trim()].filter(Boolean).join(' · ');
-        return `<tr class="ind-comp-linha" data-comp-doc="${i}" data-plan-key="${escapeHtmlAttr(l.meta.key)}" title="${escapeHtmlAttr(`Ver a turma ${l.turma} no ${l.meta.periodo}`)}">
-            <td class="ind-comp-pl">${escapeHtml(l.meta.periodo)}</td>
-            <td title="${escapeHtmlAttr(nomeDoCurso(l.oferta.curso))}">${escapeHtml(l.oferta.curso)}</td>
-            <td class="ind-comp-turma"><button type="button" class="doc-link-turma" data-comp-doc-turma="${i}">${escapeHtml(l.turma)}</button></td>
-            <td class="ind-nome">${docentesDaOfertaHtml(l.oferta)}</td>
-            <td class="ind-num">${fmtCH(l.oferta.ch) || '—'}</td>
-            <td>${l.inicio ? formatIsoDateBR(l.inicio) : '—'}</td>
-            <td>${l.fim ? formatIsoDateBR(l.fim) : '—'}</td>
-            <td>${escapeHtml(horario) || '—'}</td>
-        </tr>`;
-    }).join('');
+    // Tabela comum com os Indicadores (quadro_turma.mjs); aqui so consulta: a linha
+    // abre a turma e o nome do docente, o Dia a dia dele.
     els.resultadoAgenda.innerHTML = `
         <div class="pub-result-context">
             <h2 class="pub-result-title">${escapeHtml(nome)}</h2>
             <p class="pub-dias-linha">${resumo}</p>
         </div>
-        <div class="ind-tabela-rolagem doc-comp-tabela"><table class="ind-tabela ind-tabela-comp">
-            <thead><tr>
-                <th scope="col">PL</th>
-                <th scope="col">Curso</th>
-                <th scope="col">Turma</th>
-                <th scope="col" class="ind-nome">Docente</th>
-                <th scope="col" class="ind-num" title="CH da componente">CH</th>
-                <th scope="col">Início</th>
-                <th scope="col">Fim</th>
-                <th scope="col">Dias e horário</th>
-            </tr></thead>
-            <tbody>${corpo}</tbody>
-        </table></div>`;
+        ${tabelaDaComponenteHtml(linhas, {
+            linha: (l, i) => ({ atributos: `data-comp-doc="${i}" data-plan-key="${escapeHtmlAttr(l.meta.key)}" title="${escapeHtmlAttr(`Ver a turma ${l.turma} no ${l.meta.periodo}`)}"` }),
+            turmaHtml: (l, i) => `<button type="button" class="doc-link-turma" data-comp-doc-turma="${i}">${escapeHtml(l.turma)}</button>`,
+            nomeHtml: nomeDocenteNaTurma,
+            classe: 'doc-comp-tabela'
+        })}`;
 }
 
 // Uma linha da busca: abre a turma no PL dela, com a componente em destaque.

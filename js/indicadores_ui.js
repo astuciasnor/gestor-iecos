@@ -13,16 +13,16 @@
 // "Voltar". O Indicadores so le; mudar e na Lista de ofertas.
 // 28/11/2026: barra lateral estreita (Ano, Anual/PLs, Unidade, Faculdade, Turmas)
 // e quadros com o visual da Agenda do Docente; cada sub-aba lembra o seu PL.
-import { UNIDADE_PADRAO } from './unidades.mjs?v=202611281759';
-import { escapeHtml as esc } from './texto.mjs?v=202611281759';
-import { store } from './store.js?v=202611281759';
-import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaLabel, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611281759';
-import { formatDateBR } from './date_utils_ui.js?v=202611281759';
-import { cargaPorDocente, ordenarLinhas, SEM_DOCENTE, chaveComponente, nomesDasComponentes, semSufixoCH } from './indicadores.mjs?v=202611281759';
-import { getCalendarEvents } from './calendar.js?v=202611281759';
-import { withPlanContext } from './calendarios_ui.js?v=202611281759';
-import { fmtCH, focarDiaDoQuadro, DICA_MOUSE, entradaDias, montarQuadrosDias, textoSobrecarga, corDoQuadro } from './quadro_dias.mjs?v=202611281759';
-import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, feriadosDoQuadro, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611281759';
+import { UNIDADE_PADRAO } from './unidades.mjs?v=202611281821';
+import { escapeHtml as esc } from './texto.mjs?v=202611281821';
+import { store } from './store.js?v=202611281821';
+import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaLabel, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611281821';
+import { formatDateBR } from './date_utils_ui.js?v=202611281821';
+import { cargaPorDocente, ordenarLinhas, SEM_DOCENTE, chaveComponente, nomesDasComponentes, semSufixoCH } from './indicadores.mjs?v=202611281821';
+import { getCalendarEvents } from './calendar.js?v=202611281821';
+import { withPlanContext } from './calendarios_ui.js?v=202611281821';
+import { fmtCH, focarDiaDoQuadro, DICA_MOUSE, entradaDias, montarQuadrosDias, textoSobrecarga, corDoQuadro } from './quadro_dias.mjs?v=202611281821';
+import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, feriadosDoQuadro, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, tabelaDaComponenteHtml, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611281821';
 
 const VALIDADE_MS = 2 * 60 * 1000; // depois disso, abrir o menu busca de novo
 
@@ -558,13 +558,7 @@ let linhasTurma = [];
 
 // Docente(s) da oferta; dividida: a parte de cada um. O nome abre a sub-aba
 // Dias do docente (pedido de 26/11/2026; antes abria a agenda do docente).
-function docentesHtml(oferta) {
-    if (!oferta.docentes.length) {
-        return `<span class="ind-sem-docente" title="Componente sem docente">${esc(SEM_DOCENTE)} (sem docente)</span>`;
-    }
-    const dividida = oferta.docentes.length > 1;
-    return oferta.docentes.map((d) => `<button type="button" class="ind-docente" data-ver-docente="${esc(d.nome)}" title="${esc(`Ver os dias de ${d.nome} (sub-aba Dia a dia do docente)`)}">${esc(d.nome)}</button>${dividida ? ` <span class="ind-comp-parte">(${fmtCH(d.ch) || 0}h)</span>` : ''}`).join('<br>');
-}
+const botaoDocenteDaTabela = (d) => `<button type="button" class="ind-docente" data-ver-docente="${esc(d.nome)}" title="${esc(`Ver os dias de ${d.nome} (sub-aba Dia a dia do docente)`)}">${esc(d.nome)}</button>`;
 
 // Atalho para a Lista de ofertas. PL encerrado nao aparece na barra lateral:
 // sem atalho (decidido em 24/11/2026). lista: 'componente' ou 'turma'.
@@ -635,36 +629,20 @@ function desenharComponente(alvo, resumo) {
         ].join(' &nbsp;|&nbsp; ');
     }
 
-    const corpo = linhas.map((l, i) => {
-        const horario = [l.dias, `${l.turnos} ${l.horario}`.trim()].filter(Boolean).join(' · ');
-        const aberta = chaveDaLinha(l) === estado.compAberta;
-        return `<tr class="ind-comp-linha${aberta ? ' is-aberta' : ''}" data-comp-linha="${i}" data-plan-key="${esc(l.meta.key)}" title="${esc(`Clique para ${aberta ? 'fechar' : 'ver'} o quadro da turma ${l.turma} no ${l.meta.periodo}`)}">
-            <td class="ind-comp-pl" title="${esc(`${estado.ano} - ${l.meta.periodo}: ${formatDateBR(l.meta.termStart)} a ${formatDateBR(l.meta.termEnd)}`)}">${esc(l.meta.periodo)}</td>
-            <td title="${esc(nomeDoCurso(l.oferta.curso))}">${esc(l.oferta.curso)}</td>
-            <td class="ind-comp-turma"><button type="button" class="ind-link" data-ver-turma="${i}" title="${esc(`Ver a turma ${l.turma} inteira (sub-aba Dia a dia da turma)`)}">${esc(l.turma)}</button></td>
-            <td class="ind-nome">${docentesHtml(l.oferta)}</td>
-            <td class="ind-num">${fmtCH(l.oferta.ch) || '—'}</td>
-            <td>${l.inicio ? formatDateBR(l.inicio) : '—'}</td>
-            <td>${l.fim ? formatDateBR(l.fim) : '—'}</td>
-            <td>${esc(horario) || '—'}</td>
-            <td class="ind-comp-ir">${irParaOfertaHtml(l, i, 'componente')}</td>
-        </tr>`;
-    }).join('');
-
-    alvo.innerHTML = `<div class="ind-tabela-rolagem"><table class="ind-tabela ind-tabela-comp">
-        <thead><tr>
-            <th scope="col">PL</th>
-            <th scope="col">Curso</th>
-            <th scope="col">Turma</th>
-            <th scope="col" class="ind-nome">Docente</th>
-            <th scope="col" class="ind-num" title="CH da componente">CH</th>
-            <th scope="col">Início</th>
-            <th scope="col">Fim</th>
-            <th scope="col">Dias e horário</th>
-            <th scope="col"><span class="sr-only">Atalho</span></th>
-        </tr></thead>
-        <tbody>${corpo}</tbody>
-    </table></div>${quadroAberto()}`;
+    // Tabela comum com a Agenda do Docente (quadro_turma.mjs); aqui a linha abre o
+    // quadro da turma embaixo e a ultima coluna leva a Lista de ofertas.
+    alvo.innerHTML = tabelaDaComponenteHtml(linhas, {
+        linha: (l, i) => {
+            const aberta = chaveDaLinha(l) === estado.compAberta;
+            return {
+                classe: aberta ? 'is-aberta' : '',
+                atributos: `data-comp-linha="${i}" data-plan-key="${esc(l.meta.key)}" title="${esc(`Clique para ${aberta ? 'fechar' : 'ver'} o quadro da turma ${l.turma} no ${l.meta.periodo}`)}"`
+            };
+        },
+        turmaHtml: (l, i) => `<button type="button" class="ind-link" data-ver-turma="${i}" title="${esc(`Ver a turma ${l.turma} inteira (sub-aba Dia a dia da turma)`)}">${esc(l.turma)}</button>`,
+        nomeHtml: botaoDocenteDaTabela,
+        atalho: (l, i) => irParaOfertaHtml(l, i, 'componente')
+    }) + quadroAberto();
 
     // Quadro da turma da linha aberta, embaixo da tabela, na largura toda.
     function quadroAberto() {

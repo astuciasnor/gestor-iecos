@@ -6,16 +6,16 @@
 // plano: { meta: { key, periodo, termStart, termEnd }, allocations, ofertas }
 // (ofertas: de ofertasDoPlano). comPlano(meta, allocations, fn): roda fn com o
 // PL no store (o motor do calendario le o store); cada tela passa o seu.
-import { escapeHtml as esc } from './texto.mjs?v=202611281759';
-import { store } from './store.js?v=202611281759';
-import { getCalendarEvents } from './calendar.js?v=202611281759';
-import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaBaseLabel, getTurmaLabel } from './curso_turma_helpers.js?v=202611281759';
-import { formatDateBR } from './date_utils_ui.js?v=202611281759';
-import { feriadosDaTurma } from './feriados.mjs?v=202611281759';
-import { chaveComponente, chaveSubturma, ofertasDoPlano, resumoDasAulas, SEM_DOCENTE } from './indicadores.mjs?v=202611281759';
-import { DICA_MOUSE, entradaDias, fmtCH, quadroTurmaHtml } from './quadro_dias.mjs?v=202611281759';
-import { numeroDaSubturma } from './subturmas.mjs?v=202611281759';
-import { UNIDADES, unidadeDoCurso } from './unidades.mjs?v=202611281759';
+import { escapeHtml as esc } from './texto.mjs?v=202611281821';
+import { store } from './store.js?v=202611281821';
+import { getCalendarEvents } from './calendar.js?v=202611281821';
+import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaBaseLabel, getTurmaLabel } from './curso_turma_helpers.js?v=202611281821';
+import { formatDateBR } from './date_utils_ui.js?v=202611281821';
+import { feriadosDaTurma } from './feriados.mjs?v=202611281821';
+import { chaveComponente, chaveSubturma, ofertasDoPlano, resumoDasAulas, SEM_DOCENTE } from './indicadores.mjs?v=202611281821';
+import { DICA_MOUSE, entradaDias, fmtCH, quadroTurmaHtml } from './quadro_dias.mjs?v=202611281821';
+import { numeroDaSubturma } from './subturmas.mjs?v=202611281821';
+import { UNIDADES, unidadeDoCurso } from './unidades.mjs?v=202611281821';
 
 // ===== Unidade, curso e turmas (os filtros da Turma) =====
 
@@ -230,4 +230,56 @@ export function detalheDaLinha(l, nomeDocente = (d) => `<span class="dd-rot-doce
         l.inicio ? `${dm(l.inicio)}–${dm(l.fim)}` : ''
     ].filter(Boolean).join(' · ');
     return [...quem, quando];
+}
+
+// ===== Tabela da Busca componente (Indicadores e Agenda do Docente) =====
+// Saiu das duas telas em 28/11/2026 (era o mesmo HTML escrito duas vezes).
+
+// Docente(s) da oferta, um por linha; dividida: a parte de cada um.
+// nomeHtml(d): como mostrar o nome (cada tela poe o seu link).
+export function docentesDaOfertaHtml(oferta, nomeHtml = (d) => esc(d.nome)) {
+    if (!oferta.docentes.length) {
+        return `<span class="ind-sem-docente" title="Componente sem docente">${esc(SEM_DOCENTE)} (sem docente)</span>`;
+    }
+    const dividida = oferta.docentes.length > 1;
+    return oferta.docentes.map((d) => `${nomeHtml(d)}${dividida ? ` <span class="ind-comp-parte">(${fmtCH(d.ch) || 0}h)</span>` : ''}`).join('<br>');
+}
+
+// Uma linha por oferta (de linhasDaComponente): PL, curso, turma, docente, CH,
+// inicio, fim, dias e horario. O que muda de uma tela para a outra vem nas opcoes:
+//   linha(l, i)   -> { classe, atributos }: classe extra e atributos do <tr>
+//   turmaHtml(l, i), nomeHtml(d): o nome da turma e o do docente (links de cada tela)
+//   atalho(l, i)  -> HTML da ultima coluna (Indicadores: Ir para a oferta); sem ela, nao ha coluna
+//   classe        -> classe extra da caixa da tabela
+export function tabelaDaComponenteHtml(linhas, { linha = () => ({}), turmaHtml = (l) => esc(l.turma), nomeHtml, atalho = null, classe = '' } = {}) {
+    const corpo = linhas.map((l, i) => {
+        const { classe: classeLinha = '', atributos = '' } = linha(l, i);
+        const horario = [l.dias, `${l.turnos} ${l.horario}`.trim()].filter(Boolean).join(' · ');
+        const ano = String(l.meta.termStart || '').slice(0, 4);
+        return `<tr class="ind-comp-linha${classeLinha ? ` ${classeLinha}` : ''}" ${atributos}>
+            <td class="ind-comp-pl" title="${esc(`${ano} - ${l.meta.periodo}: ${formatDateBR(l.meta.termStart)} a ${formatDateBR(l.meta.termEnd)}`)}">${esc(l.meta.periodo)}</td>
+            <td title="${esc(nomeDoCurso(l.oferta.curso))}">${esc(l.oferta.curso)}</td>
+            <td class="ind-comp-turma">${turmaHtml(l, i)}</td>
+            <td class="ind-nome">${docentesDaOfertaHtml(l.oferta, nomeHtml)}</td>
+            <td class="ind-num">${fmtCH(l.oferta.ch) || '—'}</td>
+            <td>${l.inicio ? formatDateBR(l.inicio) : '—'}</td>
+            <td>${l.fim ? formatDateBR(l.fim) : '—'}</td>
+            <td>${esc(horario) || '—'}</td>
+            ${atalho ? `<td class="ind-comp-ir">${atalho(l, i)}</td>` : ''}
+        </tr>`;
+    }).join('');
+    return `<div class="ind-tabela-rolagem${classe ? ` ${classe}` : ''}"><table class="ind-tabela ind-tabela-comp">
+        <thead><tr>
+            <th scope="col">PL</th>
+            <th scope="col">Curso</th>
+            <th scope="col">Turma</th>
+            <th scope="col" class="ind-nome">Docente</th>
+            <th scope="col" class="ind-num" title="CH da componente">CH</th>
+            <th scope="col">Início</th>
+            <th scope="col">Fim</th>
+            <th scope="col">Dias e horário</th>
+            ${atalho ? '<th scope="col"><span class="sr-only">Atalho</span></th>' : ''}
+        </tr></thead>
+        <tbody>${corpo}</tbody>
+    </table></div>`;
 }
