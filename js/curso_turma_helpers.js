@@ -1,5 +1,5 @@
-import { store } from './store.js?v=202611281906';
-import { normalizePeriodo as normalizePeriodoLetivoCode } from './plan_storage.js?v=202611281906';
+import { store } from './store.js?v=202611281915';
+import { normalizePeriodo as normalizePeriodoLetivoCode } from './plan_storage.js?v=202611281915';
 
 // Curso (sigla) de uma turma: pelo cadastro de turmas, ou pelas letras do
 // inicio do id (CN2027 -> CN) quando a turma nao esta no cadastro.

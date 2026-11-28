@@ -1,5 +1,5 @@
-import { toISODate, addDaysISO, getWeekStartISO, sortUniqueIsoDates } from './datas.mjs?v=202611281906';
-import { normalizePlanMeta as normalizeStoredPlanMeta } from './plan_storage.js?v=202611281906';
+import { toISODate, addDaysISO, getWeekStartISO, sortUniqueIsoDates } from './datas.mjs?v=202611281915';
+import { normalizePlanMeta as normalizeStoredPlanMeta } from './plan_storage.js?v=202611281915';
 
 function normalizePlanMeta(meta = {}) {
   return normalizeStoredPlanMeta(meta);

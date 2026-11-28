@@ -1,6 +1,6 @@
-import { store } from './store.js?v=202611281906';
-import { getDisciplinaCHGlobal } from './curso_turma_helpers.js?v=202611281906';
-import { normalizeTeacherNameForMatch, rotuloCurtoDocente } from './docente_nomes.mjs?v=202611281906';
+import { store } from './store.js?v=202611281915';
+import { getDisciplinaCHGlobal } from './curso_turma_helpers.js?v=202611281915';
+import { normalizeTeacherNameForMatch, rotuloCurtoDocente } from './docente_nomes.mjs?v=202611281915';
 
 export function getAllocationModo(alloc) {
     return String(alloc?.modo || '').trim().toLowerCase();

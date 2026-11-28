@@ -10,14 +10,14 @@
         // Vai para o aviso antes de carregar o programa. A agenda publica nao passa por aqui.
         if (/\.github\.io$/i.test(location.hostname)) location.replace('mudou.html');
     </script>
-    <link rel="stylesheet" href="css/style.css?v=202611281906">
+    <link rel="stylesheet" href="css/style.css?v=202611281915">
     <!-- Redesenho da aba Alocar Componentes (por partes); carrega depois do style.css -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="css/alocar-componentes.css?v=202611281906">
-    <link rel="stylesheet" href="css/ajuda.css?v=202611281906">
-    <link rel="stylesheet" href="css/montar-estagio.css?v=202611281906">
+    <link rel="stylesheet" href="css/alocar-componentes.css?v=202611281915">
+    <link rel="stylesheet" href="css/ajuda.css?v=202611281915">
+    <link rel="stylesheet" href="css/montar-estagio.css?v=202611281915">
 
     <style>
         :root {
@@ -349,7 +349,7 @@
         }
     </style>
     <!-- Visual da barra lateral: depois de todos os estilos, so vale dentro de .sidebar -->
-    <link rel="stylesheet" href="css/sidebar.css?v=202611281906">
+    <link rel="stylesheet" href="css/sidebar.css?v=202611281915">
 </head>
 
 <body>
@@ -667,16 +667,13 @@
         <main class="content">
 
             <header class="top-bar no-print">
-                <!-- 28/11/2026: nos Indicadores a barra verde sai; esta faixa fina repete a
-                     marca (Cardume + UFPA + frase) no alto, da largura da barra lateral
-                     estreita. Nas outras abas fica escondida (a marca esta na barra verde). -->
-                <div class="topo-marca" aria-hidden="true">
-                    <img class="topo-marca-logo" src="img/cardume_agenda_1x.png"
-                        srcset="img/cardume_agenda_1x.png 1x, img/cardume_agenda_2x.png 2x" alt="" width="300" height="84">
-                    <img class="topo-marca-ufpa" src="img/ufpa_sidebar_1x.png"
-                        srcset="img/ufpa_sidebar_1x.png 1x, img/ufpa_sidebar_2x.png 2x, img/ufpa_sidebar_3x.png 3x" alt="" width="40" height="50">
-                    <span class="topo-marca-frase">Planeje turmas, docentes e horários</span>
-                </div>
+                <!-- 28/11/2026: nos Indicadores a barra verde sai e esta barra vira a faixa do
+                     cabecalho da Agenda do Docente: logo do Cardume a esquerda, os menus, a
+                     UFPA no canto direito (sem Imprimir). Nas outras abas, as duas logos ficam
+                     escondidas (a marca esta na barra verde). -->
+                <img class="topo-marca" src="img/cardume_agenda_1x.png"
+                    srcset="img/cardume_agenda_1x.png 1x, img/cardume_agenda_2x.png 2x"
+                    alt="Cardume – Planejador Acadêmico" width="300" height="84">
                 <nav class="tabs" role="tablist" aria-label="Se&ccedil;&otilde;es do planejador" style="flex-grow: 1;">
                     <button type="button" class="tab-btn tab-btn--oferta active" data-tab="weekly" id="tabbtn-weekly" role="tab" aria-controls="tab-weekly" aria-selected="true" tabindex="0">Alocar Componentes</button>
                     <button type="button" class="tab-btn tab-btn--oferta" data-tab="list" id="tabbtn-list" role="tab" aria-controls="tab-list" aria-selected="false" tabindex="-1">Lista de Ofertas</button>
@@ -689,6 +686,9 @@
 
                 <span class="print-hint no-print" title="A 'Microsoft Print to PDF' sai em retrato. Use 'Salvar como PDF' para sair em paisagem automaticamente.">💡 Para PDF em paisagem,<br>use <strong>“Salvar como PDF”</strong></span>
                 <button onclick="window.print()" class="btn-print" title="Dica: no diálogo de impressão escolha 'Salvar como PDF' para sair em paisagem (a 'Microsoft Print to PDF' sai em retrato).">🖨️ Imprimir</button>
+                <img class="topo-ufpa" src="img/ufpa_sidebar_1x.png"
+                    srcset="img/ufpa_sidebar_1x.png 1x, img/ufpa_sidebar_2x.png 2x, img/ufpa_sidebar_3x.png 3x"
+                    alt="UFPA" title="Universidade Federal do Pará" width="40" height="50">
             </header>
 
             <div id="feedback-msg" class="feedback hidden"></div>
@@ -1732,7 +1732,7 @@
         </main>
     </div>
 
-    <script type="module" src="js/main.js?v=202611281906"></script>
+    <script type="module" src="js/main.js?v=202611281915"></script>
 </body>
 
 </html>

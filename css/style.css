@@ -4530,22 +4530,24 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
 .dd-estilo-agenda .dd-d.dd-resumo.dd-um { background: #2f9e5b; border-color: #237a46; }
 .dd-estilo-agenda .dd-leg-nao { background: #2f9e5b; }
 
-/* ===== Indicadores: marca fina no alto (28/11/2026) =====
-   Sem a barra verde, o Cardume ficava sem marca. Faixa da cor da marca
-   (#1c5356, o fundo do arquivo da logo) no comeco da barra dos menus, com a
-   largura da barra lateral estreita (30px de padding + 194px), encostada na
-   borda esquerda. So aparece com .em-indicadores (switchTab em ui.js). */
-.topo-marca { display: none; }
-.app-container.em-indicadores .topo-marca {
-    display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto;
-    align-content: center; justify-content: space-between; column-gap: 8px; row-gap: 1px;
-    flex: 0 0 auto; box-sizing: border-box; width: 224px; height: 100%;
-    margin-left: -20px; margin-right: 12px; padding: 4px 10px 4px 12px;
-    background: #1c5356;
+/* ===== Indicadores: barra de cima no formato da Agenda do Docente (28/11/2026) =====
+   Sem a barra verde, a barra dos menus vira a faixa do cabecalho da agenda
+   (agenda_docente.css, .doc-faixa): arredondada, cor da marca (#1c5356), logo do
+   Cardume a esquerda, os menus em texto claro (o aberto numa pilula branca), a
+   Ajuda contornada e a UFPA no canto direito. Sem Imprimir nem a dica do PDF.
+   So com .em-indicadores (switchTab em ui.js); nas outras abas nada muda. */
+.topo-marca, .topo-ufpa { display: none; }
+.app-container.em-indicadores .top-bar {
+    height: 64px; margin: 10px 12px 0; padding: 0 18px;
+    gap: 16px; border: 0; border-radius: 18px;
+    background: #1c5356; box-shadow: 0 16px 40px rgba(14, 35, 24, 0.10);
 }
-.topo-marca-logo {
-    grid-column: 1; grid-row: 1; display: block; width: auto; height: 34px;
-    /* Bordas esfumadas, como na barra verde e na Agenda do Docente */
+/* A aba desce os 74px da faixa (64 + 10 de margem) em vez dos 60 da barra */
+.app-container.em-indicadores #tab-indicadores.tab-content { height: calc(100% - 74px); }
+.app-container.em-indicadores .ind-lateral { max-height: calc(100vh - 74px - 36px); }
+.app-container.em-indicadores .topo-marca {
+    display: block; flex: 0 0 auto; width: auto; height: 48px;
+    /* Bordas esfumadas, como na Agenda do Docente */
     -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
                         linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
     -webkit-mask-composite: source-in;
@@ -4553,17 +4555,24 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
                 linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
     mask-composite: intersect;
 }
-.topo-marca-ufpa { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: block; width: auto; height: 30px; }
-.topo-marca-frase {
-    grid-column: 1; grid-row: 2; margin-top: -2px;
-    color: #d3e5db; font-size: 0.56rem; line-height: 1.1; letter-spacing: 0.01em;
-    text-align: right; white-space: nowrap;
+.app-container.em-indicadores .topo-ufpa { display: block; flex: 0 0 auto; width: auto; height: 42px; }
+.app-container.em-indicadores .top-bar .print-hint,
+.app-container.em-indicadores .top-bar .btn-print { display: none; }
+/* Menus dentro da faixa */
+.app-container.em-indicadores .tabs { align-items: center; gap: 4px; }
+.app-container.em-indicadores .tab-btn {
+    height: 40px; padding: 0 14px; border-bottom: 0; border-radius: 12px;
+    background: transparent; color: #d6ebe0;
 }
+.app-container.em-indicadores .tab-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.app-container.em-indicadores .tab-btn.active { background: #fff; color: #1c5356; }
+.app-container.em-indicadores .tab-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.app-container.em-indicadores .tab-btn[data-tab="tutorial"] {
+    height: 38px; border: 1.5px solid rgba(255, 255, 255, 0.75); border-radius: 999px;
+    background: transparent; color: #fff;
+}
+.app-container.em-indicadores .tab-btn[data-tab="tutorial"]:hover { background: rgba(255, 255, 255, 0.12); }
 @media (max-width: 1500px) {
-    .app-container.em-indicadores .topo-marca { margin-left: -12px; }
-}
-/* Com a faixa, as abas nao cabem numa linha em notebook: ate 1600px, so nos
-   Indicadores, sai a dica "Para PDF em paisagem" (ela continua no title do Imprimir). */
-@media (max-width: 1600px) {
-    .app-container.em-indicadores .top-bar .print-hint { display: none; }
+    .app-container.em-indicadores .top-bar { padding: 0 12px; gap: 10px; }
+    .app-container.em-indicadores .tab-btn { padding: 0 10px; }
 }
