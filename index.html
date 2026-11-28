@@ -10,14 +10,14 @@
         // Vai para o aviso antes de carregar o programa. A agenda publica nao passa por aqui.
         if (/\.github\.io$/i.test(location.hostname)) location.replace('mudou.html');
     </script>
-    <link rel="stylesheet" href="css/style.css?v=202611282031">
+    <link rel="stylesheet" href="css/style.css?v=202611282036">
     <!-- Redesenho da aba Alocar Componentes (por partes); carrega depois do style.css -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="css/alocar-componentes.css?v=202611282031">
-    <link rel="stylesheet" href="css/ajuda.css?v=202611282031">
-    <link rel="stylesheet" href="css/montar-estagio.css?v=202611282031">
+    <link rel="stylesheet" href="css/alocar-componentes.css?v=202611282036">
+    <link rel="stylesheet" href="css/ajuda.css?v=202611282036">
+    <link rel="stylesheet" href="css/montar-estagio.css?v=202611282036">
 
     <style>
         :root {
@@ -349,7 +349,7 @@
         }
     </style>
     <!-- Visual da barra lateral: depois de todos os estilos, so vale dentro de .sidebar -->
-    <link rel="stylesheet" href="css/sidebar.css?v=202611282031">
+    <link rel="stylesheet" href="css/sidebar.css?v=202611282036">
 </head>
 
 <body>
@@ -662,20 +662,46 @@
                     </button>
                 </div>
             </div>
+            <!-- Indicadores (28/11/2026): nesta aba a barra verde (a mesma largura, a mesma
+                 marca) esconde os campos de alocacao e mostra estes filtros. Os ids sao os
+                 de js/indicadores_ui.js. -->
+            <div class="ind-lateral" aria-label="Filtros dos indicadores">
+                <h3 class="sidebar-section-title">Indicadores · Período</h3>
+                <div class="inline-control">
+                    <label for="sel-ano-indicadores">Ano</label>
+                    <select id="sel-ano-indicadores"></select>
+                </div>
+                <!-- Anual na linha toda; PL1 a PL4 dois a dois -->
+                <div class="ind-pls">
+                    <button id="btn-ano-inteiro-indicadores" type="button" class="ind-pl-btn is-active"
+                        title="PL1 a PL4 do ano escolhido, com a CH de cada PL">&#128197; Anual</button>
+                    <div id="ind-pl-buttons" class="ind-pls-grade" role="group" aria-label="Período letivo"></div>
+                </div>
+                <!-- Carga, Turma e Busca componente: a Unidade (o Dia a dia do docente olha todas) -->
+                <div id="ind-lat-unidade">
+                    <h3 class="sidebar-section-title">Filtros</h3>
+                    <div class="inline-control">
+                        <label for="sel-unidade-indicadores">Unidade</label>
+                        <select id="sel-unidade-indicadores"></select>
+                    </div>
+                </div>
+                <!-- So no Dia a dia da turma: o curso filtra as turmas -->
+                <div id="ind-faculdade-box" class="inline-control hidden">
+                    <label for="sel-curso-ind">Curso</label>
+                    <select id="sel-curso-ind"></select>
+                </div>
+                <div id="ind-turmas-box" class="hidden">
+                    <h3 class="sidebar-section-title">Turmas</h3>
+                    <div id="ind-turmas" class="ind-turmas" role="group" aria-label="Turmas"></div>
+                </div>
+                <button id="btn-atualizar-indicadores" type="button" class="ind-lat-atualizar"
+                    title="Ler de novo as alocações (outros coordenadores podem ter mudado algo)">&#10227; Atualizar</button>
+            </div>
         </aside>
 
         <main class="content">
 
             <header class="top-bar no-print">
-                <!-- 28/11/2026: nos Indicadores a barra verde fica estreita e a marca vem para o
-                     canto desta barra, da mesma largura (alinhada com a barra verde); a UFPA vai
-                     para a direita, ao lado da Ajuda. Nas outras abas as duas ficam escondidas
-                     (a marca esta na barra verde). -->
-                <div class="topo-marca">
-                    <img class="topo-marca-logo" src="img/cardume_agenda_1x.png"
-                        srcset="img/cardume_agenda_1x.png 1x, img/cardume_agenda_2x.png 2x"
-                        alt="Cardume – Planejador Acadêmico" width="300" height="84">
-                </div>
                 <nav class="tabs" role="tablist" aria-label="Se&ccedil;&otilde;es do planejador" style="flex-grow: 1;">
                     <button type="button" class="tab-btn tab-btn--oferta active" data-tab="weekly" id="tabbtn-weekly" role="tab" aria-controls="tab-weekly" aria-selected="true" tabindex="0">Alocar Componentes</button>
                     <button type="button" class="tab-btn tab-btn--oferta" data-tab="list" id="tabbtn-list" role="tab" aria-controls="tab-list" aria-selected="false" tabindex="-1">Lista de Ofertas</button>
@@ -685,9 +711,6 @@
                     <button type="button" class="tab-btn" data-tab="indicadores" id="tabbtn-indicadores" role="tab" aria-controls="tab-indicadores" aria-selected="false" tabindex="-1">Indicadores</button>
                     <button type="button" class="tab-btn" data-tab="tutorial" id="tabbtn-tutorial" role="tab" aria-controls="tab-tutorial" aria-selected="false" tabindex="-1"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Ajuda</button>
                 </nav>
-                <img class="topo-ufpa" src="img/ufpa_sidebar_1x.png"
-                    srcset="img/ufpa_sidebar_1x.png 1x, img/ufpa_sidebar_2x.png 2x, img/ufpa_sidebar_3x.png 3x"
-                    alt="UFPA" title="Universidade Federal do Pará" width="40" height="50">
 
                 <!-- 28/11/2026: a dica "Para PDF em paisagem, use Salvar como PDF" saiu daqui;
                      esta em Ajuda > Arquivos > Imprimir e PDF (e no title do Imprimir). -->
@@ -1089,105 +1112,69 @@
             </section>
 
             <section id="tab-indicadores" class="tab-content dd-estilo-agenda" role="tabpanel" aria-labelledby="tabbtn-indicadores">
-                <!-- 28/11/2026 (parte 1 do visual da Agenda do Docente): nesta aba a barra
-                     verde do Cardume sai e entra a barra lateral estreita (Ano, Anual/PLs,
-                     Unidade; no Dia a dia da turma tambem Faculdade e Turmas). As sub-abas
-                     ficam ao lado. A Carga por docente (todos os docentes numa tabela) so
-                     existe aqui, para os coordenadores; a Agenda do Docente nao tem. -->
-                <div class="ind-corpo">
-                    <aside class="ind-lateral no-print" aria-label="Filtros dos indicadores">
-                        <label class="ind-lat-campo">
-                            <span>Ano</span>
-                            <select id="sel-ano-indicadores" aria-label="Ano"></select>
-                        </label>
-                        <!-- Anual | PL1 | PL2 ... um abaixo do outro -->
-                        <nav class="ind-pls" aria-label="Período letivo">
-                            <button id="btn-ano-inteiro-indicadores" type="button" class="ind-pl-btn is-active"
-                                title="PL1 a PL4 do ano escolhido, com a CH de cada PL">&#128197; Anual</button>
-                            <div id="ind-pl-buttons" class="ind-pls" role="group" aria-label="Período letivo"></div>
-                        </nav>
-                        <!-- Carga, Busca componente e Turma: a Unidade (o Dia a dia do docente olha todas) -->
-                        <label id="ind-lat-unidade" class="ind-lat-campo ind-lat-bloco">
-                            <span>Unidade</span>
-                            <select id="sel-unidade-indicadores" aria-label="Unidade"></select>
-                        </label>
-                        <!-- So no Dia a dia da turma: a faculdade (curso) filtra as turmas -->
-                        <div id="ind-faculdade-box" class="ind-lat-turma hidden">
-                            <label class="ind-lat-campo">
-                                <span>Faculdade / Curso</span>
-                                <select id="sel-curso-ind" aria-label="Faculdade"></select>
-                            </label>
-                        </div>
-                        <div id="ind-turmas-box" class="ind-lat-turma hidden">
-                            <span class="ind-lat-titulo">Turmas</span>
-                            <div id="ind-turmas" class="ind-turmas" role="group" aria-label="Turmas"></div>
-                        </div>
-                        <button id="btn-atualizar-indicadores" type="button" class="ind-lat-atualizar"
-                            title="Ler de novo as alocações (outros coordenadores podem ter mudado algo)">&#10227; Atualizar</button>
-                    </aside>
-
-                    <div class="ind-principal">
-                        <div class="ind-subabas no-print" role="tablist" aria-label="Tipos de indicador">
-                            <button type="button" class="ind-subaba is-ativa" data-subaba="carga" role="tab" aria-selected="true">Carga por docente</button>
-                            <!-- 28/11/2026: Dia a dia do docente, Dia a dia da turma e, no fim, Busca
-                                 componente (a mesma ordem da Agenda do Docente). -->
-                            <button type="button" class="ind-subaba" data-subaba="dias" role="tab" aria-selected="false">Dia a dia do docente</button>
-                            <button type="button" class="ind-subaba" data-subaba="turma" role="tab" aria-selected="false">Dia a dia da turma</button>
-                            <button type="button" class="ind-subaba" data-subaba="componente" role="tab" aria-selected="false">Busca componente</button>
-                            <!-- Volta para a tela de antes de um atalho (Componente > Turma > Docente...). -->
-                            <button type="button" id="btn-ind-voltar" class="ind-voltar hidden"></button>
-                        </div>
-                        <!-- Embaixo das sub-abas: o nome do docente (Dia a dia do docente) ou da
-                             componente (Busca componente); some nas outras sub-abas. -->
-                        <div id="ind-buscas" class="ind-buscas no-print hidden">
-                            <span id="ind-docente-box" class="ind-docente-box hidden">
-                                <label class="ind-busca-rotulo" for="inp-docente-dias">Docente</label>
-                                <span class="ind-busca">
-                                    <input type="text" id="inp-docente-dias" aria-label="Docente" placeholder="Busque o professor..." autocomplete="off">
-                                    <button type="button" class="ind-busca-limpar hidden" data-limpar="inp-docente-dias" aria-label="Limpar o docente" title="Limpar e buscar outro docente">×</button>
-                                </span>
-                            </span>
-                            <span id="ind-componente-box" class="ind-docente-box hidden">
-                                <label class="ind-busca-rotulo" for="inp-componente-ind">Componente</label>
-                                <span class="ind-busca">
-                                    <input type="text" id="inp-componente-ind" list="list-componentes-ind" aria-label="Componente" placeholder="Busque a componente..." autocomplete="off">
-                                    <button type="button" class="ind-busca-limpar hidden" data-limpar="inp-componente-ind" aria-label="Limpar a componente" title="Limpar e buscar outra componente">×</button>
-                                </span>
-                                <datalist id="list-componentes-ind"></datalist>
-                            </span>
-                        </div>
-                        <p id="ind-resumo" class="ind-resumo" aria-live="polite"></p>
-                        <div id="ind-tabela"></div>
-                        <p class="ind-nota" id="ind-nota-carga">
-                            Conta tudo o que está no Cardume, <b>inclusive o que ainda não foi publicado</b>, nos cursos da unidade escolhida.
-                            Componente dividida entre docentes: a parte de cada um (ex.: 30 de 90 h).
-                            Componentes pendentes (ainda sem horário) não entram.
-                            Clique no nome para ver o <b>Dia a dia do docente</b> no mesmo período (← Voltar, ao lado das sub-abas, volta para cá).
-                        </p>
-                        <ul class="ind-nota ind-nota-lista hidden" id="ind-nota-dias">
-                            <li>Cada linha é uma componente do docente e cada quadradinho é um dia do período letivo; o mesmo dia fica alinhado na vertical.</li>
-                            <li><b>Sobrecarga</b> (dia carregado, vermelho) = duas ou mais componentes diferentes no mesmo dia, por exemplo uma de manhã e outra à tarde.</li>
-                            <li>Não é choque de horário: é só um dia pesado para o docente. Estágio em campo não pesa o dia.</li>
-                            <li>T01 e T02 da mesma componente contam como duas.</li>
-                            <li>Ao lado de cada componente: <b>CH do docente / CH da componente</b> (ex.: 60/90h quando a componente é dividida ou é estágio com CH do orientador).</li>
-                            <li>Entram as componentes do docente em todas as unidades, inclusive o que ainda não foi publicado.</li>
-                            <li><b>Clique no nome de uma componente</b> para ver a turma dela no PL (sub-aba Dia a dia da turma), com a componente em destaque.</li>
-                        </ul>
-                        <ul class="ind-nota ind-nota-lista hidden" id="ind-nota-componente">
-                            <li>Cada linha é uma <b>oferta</b> da componente (turma + componente); T01 e T02 aparecem separadas. A lista de sugestões mostra só as componentes com horário na unidade e no período escolhidos.</li>
-                            <li><b>Clique na linha</b> para ver o quadro da turma naquele PL: a componente buscada em destaque, as outras mais claras. Clique de novo para fechar.</li>
-                            <li><b>✎ Ir para a oferta</b> abre a turma na barra lateral e mostra a componente na Lista de ofertas, para Editar ou Trocar. PL que já terminou: <i>PL encerrado</i>.</li>
-                            <li>Nome da <b>turma</b>: abre o Dia a dia da turma. Nome do <b>docente</b>: abre o Dia a dia do docente. <b>← Voltar</b> (ao lado das sub-abas) volta para cá.</li>
-                            <li>Conta tudo o que está no Cardume, inclusive o que ainda não foi publicado. Pendentes (sem horário) não entram.</li>
-                        </ul>
-                        <ul class="ind-nota ind-nota-lista hidden" id="ind-nota-turma">
-                            <li>Escolha a turma na barra da esquerda: aparecem só as turmas com horário na unidade, na faculdade e no período escolhidos. No <b>Anual</b>, um quadro por PL.</li>
-                            <li>Embaixo do nome de cada componente: o(s) docente(s) e depois subturma, CH, dias, horário e datas (início–fim). <b>Clique no nome</b> para destacá-la no quadro; clique de novo para tirar o destaque.</li>
-                            <li><b>↗</b> ao lado do nome: em quais turmas e PLs a componente é dada (sub-aba Busca componente). <b>✎</b>: abre a componente na Lista de ofertas, para Editar ou Trocar. Nome do <b>docente</b>: Dia a dia do docente. <b>← Voltar</b> (ao lado das sub-abas) volta para cá.</li>
-                            <li>Conta tudo o que está no Cardume, inclusive o que ainda não foi publicado. Pendentes (sem horário) não entram.</li>
-                        </ul>
-                    </div>
+                <!-- 28/11/2026: os filtros (Ano, PLs, Unidade, Curso, Turmas) ficam na barra verde
+                     (.ind-lateral, no fim da barra), que tem a mesma largura das outras abas.
+                     A Carga por docente (todos os docentes numa tabela) so existe aqui, para os
+                     coordenadores; a Agenda do Docente nao tem. -->
+                <div class="ind-subabas no-print" role="tablist" aria-label="Tipos de indicador">
+                    <button type="button" class="ind-subaba is-ativa" data-subaba="carga" role="tab" aria-selected="true">Carga por docente</button>
+                    <!-- 28/11/2026: Dia a dia do docente, Dia a dia da turma e, no fim, Busca
+                         componente (a mesma ordem da Agenda do Docente). -->
+                    <button type="button" class="ind-subaba" data-subaba="dias" role="tab" aria-selected="false">Dia a dia do docente</button>
+                    <button type="button" class="ind-subaba" data-subaba="turma" role="tab" aria-selected="false">Dia a dia da turma</button>
+                    <button type="button" class="ind-subaba" data-subaba="componente" role="tab" aria-selected="false">Busca componente</button>
+                    <!-- Volta para a tela de antes de um atalho (Componente > Turma > Docente...). -->
+                    <button type="button" id="btn-ind-voltar" class="ind-voltar hidden"></button>
                 </div>
+                <!-- Embaixo das sub-abas: o nome do docente (Dia a dia do docente) ou da
+                     componente (Busca componente); some nas outras sub-abas. -->
+                <div id="ind-buscas" class="ind-buscas no-print hidden">
+                    <span id="ind-docente-box" class="ind-docente-box hidden">
+                        <label class="ind-busca-rotulo" for="inp-docente-dias">Docente</label>
+                        <span class="ind-busca">
+                            <input type="text" id="inp-docente-dias" aria-label="Docente" placeholder="Busque o professor..." autocomplete="off">
+                            <button type="button" class="ind-busca-limpar hidden" data-limpar="inp-docente-dias" aria-label="Limpar o docente" title="Limpar e buscar outro docente">×</button>
+                        </span>
+                    </span>
+                    <span id="ind-componente-box" class="ind-docente-box hidden">
+                        <label class="ind-busca-rotulo" for="inp-componente-ind">Componente</label>
+                        <span class="ind-busca">
+                            <input type="text" id="inp-componente-ind" list="list-componentes-ind" aria-label="Componente" placeholder="Busque a componente..." autocomplete="off">
+                            <button type="button" class="ind-busca-limpar hidden" data-limpar="inp-componente-ind" aria-label="Limpar a componente" title="Limpar e buscar outra componente">×</button>
+                        </span>
+                        <datalist id="list-componentes-ind"></datalist>
+                    </span>
+                </div>
+                <p id="ind-resumo" class="ind-resumo" aria-live="polite"></p>
+                <div id="ind-tabela"></div>
+                <p class="ind-nota" id="ind-nota-carga">
+                    Conta tudo o que está no Cardume, <b>inclusive o que ainda não foi publicado</b>, nos cursos da unidade escolhida.
+                    Componente dividida entre docentes: a parte de cada um (ex.: 30 de 90 h).
+                    Componentes pendentes (ainda sem horário) não entram.
+                    Clique no nome para ver o <b>Dia a dia do docente</b> no mesmo período (← Voltar, ao lado das sub-abas, volta para cá).
+                </p>
+                <ul class="ind-nota ind-nota-lista hidden" id="ind-nota-dias">
+                    <li>Cada linha é uma componente do docente e cada quadradinho é um dia do período letivo; o mesmo dia fica alinhado na vertical.</li>
+                    <li><b>Sobrecarga</b> (dia carregado, vermelho) = duas ou mais componentes diferentes no mesmo dia, por exemplo uma de manhã e outra à tarde.</li>
+                    <li>Não é choque de horário: é só um dia pesado para o docente. Estágio em campo não pesa o dia.</li>
+                    <li>T01 e T02 da mesma componente contam como duas.</li>
+                    <li>Ao lado de cada componente: <b>CH do docente / CH da componente</b> (ex.: 60/90h quando a componente é dividida ou é estágio com CH do orientador).</li>
+                    <li>Entram as componentes do docente em todas as unidades, inclusive o que ainda não foi publicado.</li>
+                    <li><b>Clique no nome de uma componente</b> para ver a turma dela no PL (sub-aba Dia a dia da turma), com a componente em destaque.</li>
+                </ul>
+                <ul class="ind-nota ind-nota-lista hidden" id="ind-nota-componente">
+                    <li>Cada linha é uma <b>oferta</b> da componente (turma + componente); T01 e T02 aparecem separadas. A lista de sugestões mostra só as componentes com horário na unidade e no período escolhidos.</li>
+                    <li><b>Clique na linha</b> para ver o quadro da turma naquele PL: a componente buscada em destaque, as outras mais claras. Clique de novo para fechar.</li>
+                    <li><b>✎ Ir para a oferta</b> abre a turma na barra lateral e mostra a componente na Lista de ofertas, para Editar ou Trocar. PL que já terminou: <i>PL encerrado</i>.</li>
+                    <li>Nome da <b>turma</b>: abre o Dia a dia da turma. Nome do <b>docente</b>: abre o Dia a dia do docente. <b>← Voltar</b> (ao lado das sub-abas) volta para cá.</li>
+                    <li>Conta tudo o que está no Cardume, inclusive o que ainda não foi publicado. Pendentes (sem horário) não entram.</li>
+                </ul>
+                <ul class="ind-nota ind-nota-lista hidden" id="ind-nota-turma">
+                    <li>Escolha a turma na barra verde: aparecem só as turmas com horário na unidade, na faculdade e no período escolhidos. No <b>Anual</b>, um quadro por PL.</li>
+                    <li>Embaixo do nome de cada componente: o(s) docente(s) e depois subturma, CH, dias, horário e datas (início–fim). <b>Clique no nome</b> para destacá-la no quadro; clique de novo para tirar o destaque.</li>
+                    <li><b>↗</b> ao lado do nome: em quais turmas e PLs a componente é dada (sub-aba Busca componente). <b>✎</b>: abre a componente na Lista de ofertas, para Editar ou Trocar. Nome do <b>docente</b>: Dia a dia do docente. <b>← Voltar</b> (ao lado das sub-abas) volta para cá.</li>
+                    <li>Conta tudo o que está no Cardume, inclusive o que ainda não foi publicado. Pendentes (sem horário) não entram.</li>
+                </ul>
             </section>
 
             <section id="tab-list" class="tab-content" role="tabpanel" aria-labelledby="tabbtn-list">
@@ -1602,7 +1589,7 @@
                             <article class="aj-cartao aj-cartao--largo">
                                 <h3><span aria-hidden="true">🧭</span> Indicadores: barra lateral e atalhos</h3>
                                 <ul class="aj-lista aj-lista--2col">
-                                    <li>No menu <b>Indicadores</b> a barra verde <b>fica estreita</b> e mostra só os filtros: <b>Ano</b>, <b>Anual</b> ou um PL (<b>PL1</b> a <b>PL4</b>) e a <b>Unidade</b>. No Dia a dia da turma, também a <b>Faculdade / Curso</b> e as <b>Turmas</b>. Ao voltar para outro menu, ela volta à largura de sempre.</li>
+                                    <li>No menu <b>Indicadores</b> a barra verde troca os campos de alocação pelos filtros: <b>Ano</b>, <b>Anual</b> ou um PL (<b>PL1</b> a <b>PL4</b>) e a <b>Unidade</b>. No Dia a dia da turma, também o <b>Curso</b> e as <b>Turmas</b>. Ao voltar para outro menu, os campos de alocação voltam.</li>
                                     <li><b>Cada sub-aba lembra o seu PL</b>: dá para olhar a turma no PL2 e o docente no PL4 sem perder o lugar. Ao abrir, o Dia a dia do docente, o Dia a dia da turma e a Busca componente ficam no <b>PL do momento</b> (o que está em curso; senão, o próximo); a Carga por docente, no <b>Anual</b>. Trocar o ano volta todas para Anual.</li>
                                     <li><b>Atalhos</b>: nome do docente → Dia a dia do docente (no PL do quadro em que o nome estava); nome da turma ou clique numa componente → Dia a dia da turma, com a componente em destaque; <b>↗</b> → Busca componente. O botão <b>← Voltar</b>, ao lado das sub-abas, volta para a tela de antes.</li>
                                     <li>Os Indicadores <b>só mostram</b>: para mudar, use <b>✎</b> (Ir para a oferta), que abre a componente na <b>Lista de ofertas</b>. Os mesmos quadros (Dia a dia do docente e da turma, Buscar componente) estão na <b>Agenda do Docente</b>, para os professores, com o que está publicado; a <b>Carga por docente</b> (todos os docentes numa tabela) existe só aqui, para os coordenadores.</li>
@@ -1748,7 +1735,7 @@
         </main>
     </div>
 
-    <script type="module" src="js/main.js?v=202611282031"></script>
+    <script type="module" src="js/main.js?v=202611282036"></script>
 </body>
 
 </html>

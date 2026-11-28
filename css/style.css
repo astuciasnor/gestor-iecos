@@ -4115,53 +4115,25 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
     color: #fff;
 }
 
-/* Menu Indicadores (28/11/2026): a barra verde do Cardume fica ESTREITA, para a
-   troca de aba nao dar choque (pedido de 28/11/2026, 2a versao). A barra de
-   cima continua igual as outras abas (os botoes no mesmo lugar): no canto dela,
-   na largura de sempre da barra verde, a marca (.topo-marca, no fim do arquivo).
-   Embaixo, a coluna verde estreita (.ind-lateral) com o visual da barra verde:
-   Ano, Anual/PLs, Unidade e, no Dia a dia da turma, Faculdade e Turmas. Ao abrir
-   a aba ela sai da largura de sempre e estreita (animacao curta).
-   .em-indicadores e posto pelo switchTab em ui.js. */
-.app-container.em-indicadores > .sidebar { display: none; }
-.ind-corpo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 28px; }
-.ind-principal { min-width: 0; }
-/* Coluna verde: encosta na barra de cima e na borda esquerda (a aba tem 30px de
-   padding) e fica presa ao rolar; da altura da tela, com rolagem propria. */
-.ind-lateral {
-    position: sticky; top: -30px;
-    display: flex; flex-direction: column; gap: 10px;
-    width: 224px; height: calc(100vh - 48px); margin: -30px 0 -30px -30px;   /* 48px: a barra de cima (alocar-componentes.css) */
-    padding: 16px 16px 20px; overflow-y: auto;
-    background: var(--primary); color: #e3f1e8;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-    scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
-    animation: ind-estreitar 0.35s ease-out;
-}
-@keyframes ind-estreitar { from { width: var(--sidebar-width); } to { width: 224px; } }
-@media (prefers-reduced-motion: reduce) { .ind-lateral { animation: none; } }
-/* Titulos e campos como os da barra verde (css/sidebar.css) */
-.ind-lat-campo { display: flex; flex-direction: column; gap: 5px; margin: 0; }
-.ind-lat-campo > span, .ind-lat-titulo {
-    color: #cfe6d8; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
-}
-.ind-lateral select {
-    width: 100%; height: 32px; padding: 0 30px 0 10px;
-    appearance: none; -webkit-appearance: none;
-    background: #f7fbf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23164a2c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 12px 8px;
-    border: 1px solid #c6dacd; border-radius: 7px; color: #13261b;
-    font: inherit; font-size: 0.9rem; font-weight: 600;
-    text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
-}
-.ind-lateral select:hover { border-color: #9cc2ab; }
-.ind-lateral select:focus { outline: none; background-color: #fff; border-color: #2f8a57; box-shadow: 0 0 0 3px rgba(166, 226, 192, 0.6); }
-/* Anual, PL1, PL2... e as turmas: botoes claros sobre o verde; o escolhido, branco */
-.ind-pls, .ind-turmas { display: grid; grid-template-columns: 1fr; gap: 6px; }
-.ind-pls:empty { display: none; }
+/* Menu Indicadores (28/11/2026): a barra verde fica com a largura e a marca de
+   sempre (pedido de 28/11/2026: sem transicao); so troca o conteudo. Nesta aba
+   (.em-indicadores, posto pelo switchTab em ui.js) os campos de alocacao somem e
+   aparece .ind-lateral (Ano, Anual/PLs, Unidade, Curso, Turmas), com os titulos
+   e as linhas "rotulo + campo" da propria barra (css/sidebar.css). */
+.sidebar > .ind-lateral { display: none; }
+.app-container.em-indicadores .sidebar > :not(.sidebar-marca):not(#sync-bar):not(.ind-lateral) { display: none !important; }
+.app-container.em-indicadores .sidebar > .ind-lateral { display: flex; flex-direction: column; gap: 8px; order: 20; }
+/* Anual na linha toda; PL1 a PL4 dois a dois */
+.ind-pls { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.ind-pls-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ind-pls-grade:empty { display: none; }
+/* Turmas: varias por linha */
+.ind-turmas { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+/* Botoes claros sobre o verde; o escolhido, branco */
 .ind-pl-btn, .ind-turma-chip {
-    padding: 7px 8px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 7px;
+    height: 34px; padding: 0 8px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 7px;
     background: rgba(255, 255, 255, 0.06); color: #fff;
-    font: inherit; font-size: 0.9rem; font-weight: 700; text-align: center; cursor: pointer;
+    font: inherit; font-size: 0.88rem; font-weight: 700; text-align: center; cursor: pointer;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     transition: background-color 0.15s, border-color 0.15s;
 }
@@ -4169,13 +4141,9 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
 .ind-pl-btn:hover, .ind-turma-chip:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); }
 .ind-pl-btn.is-active, .ind-turma-chip.is-active { background: #fff; border-color: #fff; color: var(--primary); cursor: default; }
 .ind-pl-btn:focus-visible, .ind-turma-chip:focus-visible, .ind-lat-atualizar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-/* Linha fina antes da Unidade e do bloco da Turma (como os titulos da barra verde) */
-.ind-lat-bloco, .ind-lat-turma { padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
-.ind-lat-turma { display: flex; flex-direction: column; gap: 6px; }
-.ind-lat-turma + .ind-lat-turma { padding-top: 0; border-top: 0; }
-.ind-turmas-vazio { color: #b9d6c5; font-size: 0.78rem; font-style: italic; }
+.ind-turmas-vazio { grid-column: 1 / -1; color: #b9d6c5; font-size: 0.78rem; font-style: italic; }
 .ind-lat-atualizar {
-    margin-top: 2px; padding: 7px 8px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 7px;
+    margin-top: 6px; height: 34px; padding: 0 8px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 7px;
     background: transparent; color: #e3f1e8; font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer;
 }
 .ind-lat-atualizar:hover { background: rgba(255, 255, 255, 0.12); }
@@ -4189,7 +4157,6 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
 }
 /* Embaixo das sub-abas: Docente (Dia a dia do docente) ou Componente (Busca componente) */
 .ind-buscas { flex-wrap: wrap; margin-bottom: 8px; }
-@media print { .ind-corpo { display: block; } }
 
 /* ===== Barra lateral da Agenda do Docente (cartao branco) e, comuns a agenda
    (.doc-*) e aos Indicadores (.ind-*), as sub-abas e a caixa de busca
@@ -4535,48 +4502,3 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
 .dd-estilo-agenda .dd-rot-resumo { padding: 3px 12px 3px 9px; }
 .dd-estilo-agenda .dd-d.dd-resumo.dd-um { background: #2f9e5b; border-color: #237a46; }
 .dd-estilo-agenda .dd-leg-nao { background: #2f9e5b; }
-
-/* ===== Indicadores: a marca no canto da barra de cima (28/11/2026, 3a versao) =====
-   A barra de cima fica igual as outras abas. Sem a barra verde, o canto esquerdo
-   dela ganha a faixa da marca (a cor do cabecalho da barra verde, #1c5356), da
-   MESMA largura da coluna verde estreita (224px): as duas ficam alinhadas e
-   estreitam juntas ao abrir a aba (os botoes deslizam junto). A UFPA vai para a
-   direita, ao lado da Ajuda. Ao sair da aba, a barra verde volta alargando
-   (.saindo-indicadores, posta pelo switchTab em ui.js ate a animacao terminar). */
-.topo-marca, .topo-ufpa { display: none; }
-.app-container.em-indicadores .topo-marca {
-    display: flex; align-items: center;
-    flex: 0 0 224px; align-self: stretch; box-sizing: border-box;
-    margin: 0 20px -1px -20px; padding: 0 14px;   /* -20px: o padding da barra de cima */
-    background: #1c5356; overflow: hidden;
-    animation: ind-marca-estreitar 0.35s ease-out;
-}
-@keyframes ind-marca-estreitar { from { flex-basis: var(--sidebar-width); } to { flex-basis: 224px; } }
-.topo-marca-logo {
-    display: block; width: auto; height: 44px; flex: 0 0 auto;
-    /* Bordas esfumadas, como na barra verde */
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
-                        linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
-                linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
-    mask-composite: intersect;
-}
-.app-container.em-indicadores .topo-ufpa { display: block; flex: 0 0 auto; width: auto; height: 38px; margin: 0 10px 0 8px; }
-@media (max-width: 1500px) {
-    .app-container.em-indicadores .topo-marca { margin: 0 12px -1px -12px; }   /* padding da barra: 12px */
-}
-/* Volta para outra aba: a barra verde sai dos 224px e alarga ate a largura de
-   sempre; o que esta dentro dela aparece aos poucos (nao fica espremido). */
-.app-container.saindo-indicadores > .sidebar { overflow: hidden; animation: ind-barra-alargar 0.55s ease-out; }   /* volta mais lenta que a ida (pedido de 28/11/2026) */
-.app-container.saindo-indicadores > .sidebar > * { animation: ind-aparecer 0.55s ease-in; }
-@keyframes ind-barra-alargar {
-    from { width: 224px; min-width: 224px; }
-    to { width: var(--sidebar-width); min-width: var(--sidebar-width); }
-}
-@keyframes ind-aparecer { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-    .app-container.em-indicadores .topo-marca,
-    .app-container.saindo-indicadores > .sidebar,
-    .app-container.saindo-indicadores > .sidebar > * { animation: none; }
-}
