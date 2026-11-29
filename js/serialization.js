@@ -1,5 +1,5 @@
-import { resolveActiveAcademicPeriod } from './academic_rules.mjs?v=202611282044';
-import { buildCanonicalOfferProjection } from './execution_engine.js?v=202611282044';
+import { resolveActiveAcademicPeriod } from './academic_rules.mjs?v=202611282059';
+import { buildCanonicalOfferProjection } from './execution_engine.js?v=202611282059';
 
 // ==========================================
 // EXPORTAÇÃO JSON (BACKUP E OFERTAS)

@@ -1,17 +1,17 @@
-import { UNIDADE_PADRAO, unidadeDoCurso } from './unidades.mjs?v=202611282044';
-import { escapeHtml } from './texto.mjs?v=202611282044';
-import { store, normalizeLoadedAllocation } from './store.js?v=202611282044';
-import { getTurnoLetter } from './turns.js?v=202611282044';
-import { getCalendarEvents } from './calendar.js?v=202611282044';
-import { resolveActiveAcademicPeriod } from './academic_rules.mjs?v=202611282044';
-import { buildMonthMarkers, summarizeTeacherPeriod } from './resumo_docente.mjs?v=202611282044';
-import { resolveBackendMode, UFPA_API_URL } from './backend_config.js?v=202611282044';
-import { filtrarDocentes, UNIDADES } from './docente_nomes.mjs?v=202611282044';
-import { nomeComSubturma, sufixoSubturma } from './subturmas.mjs?v=202611282044';
-import { feriadosDaTurma } from './feriados.mjs?v=202611282044';
-import { chOrientadorDaOferta } from './estagio.mjs?v=202611282044';
-import { focarDiaDoQuadro, DICA_MOUSE, entradaDias, montarQuadrosDias, textoSobrecarga } from './quadro_dias.mjs?v=202611282044';
-import { atualizarLinkDocente, cliqueNoResultadoDocente, iniciarAgendaDocente, mudarSubabaDocente, renderComponenteDocente, renderTurmaDocente, setupAnoDocente } from './agenda_docente.js?v=202611282044';
+import { UNIDADE_PADRAO, unidadeDoCurso } from './unidades.mjs?v=202611282059';
+import { escapeHtml } from './texto.mjs?v=202611282059';
+import { store, normalizeLoadedAllocation } from './store.js?v=202611282059';
+import { getTurnoLetter } from './turns.js?v=202611282059';
+import { getCalendarEvents } from './calendar.js?v=202611282059';
+import { resolveActiveAcademicPeriod } from './academic_rules.mjs?v=202611282059';
+import { buildMonthMarkers, summarizeTeacherPeriod } from './resumo_docente.mjs?v=202611282059';
+import { resolveBackendMode, UFPA_API_URL } from './backend_config.js?v=202611282059';
+import { filtrarDocentes, UNIDADES } from './docente_nomes.mjs?v=202611282059';
+import { nomeComSubturma, sufixoSubturma } from './subturmas.mjs?v=202611282059';
+import { feriadosDaTurma } from './feriados.mjs?v=202611282059';
+import { chOrientadorDaOferta } from './estagio.mjs?v=202611282059';
+import { focarDiaDoQuadro, DICA_MOUSE, entradaDias, montarQuadrosDias, textoSobrecarga } from './quadro_dias.mjs?v=202611282059';
+import { atualizarLinkDocente, cliqueNoResultadoDocente, iniciarAgendaDocente, mudarSubabaDocente, renderComponenteDocente, renderTurmaDocente, setupAnoDocente } from './agenda_docente.js?v=202611282059';
 
 const collator = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 const PUBLIC_ASSET_VERSION = '20261028a';
@@ -25,7 +25,7 @@ const MODO_DOCENTE = document.body?.dataset?.modo === 'docente';
 const state = {
     activeTab: MODO_DOCENTE ? 'docente' : 'discente',
     // Agenda do Docente: ano dos PLs mostrados (um quadro por PL) e o PL escolhido
-    // nos botoes da 2a linha ('' = Ano inteiro; senao o periodo, ex.: 'PL2').
+    // nos botoes da barra lateral ('' = Anual; senao o periodo, ex.: 'PL2').
     anoDocente: '',
     plDocente: '',
     // Agenda do Docente (28/11/2026): sub-aba aberta, 'docente' (Dia a dia do
@@ -1676,7 +1676,7 @@ function comPlanoDaPublicacao(pub, conta) {
 }
 
 // ===== Vista Dias (so no computador) =====
-// O mesmo quadro de Indicadores > Dias do docente (js/quadro_dias.mjs), com o
+// O mesmo quadro de Indicadores > Dia a dia do docente (js/quadro_dias.mjs), com o
 // que esta publicado: uma coluna por dia de cada PL, a linha Sobrecarga diaria
 // e uma linha por componente.
 function buildDiasMarkup(teacherName) {

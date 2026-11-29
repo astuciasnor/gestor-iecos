@@ -4268,7 +4268,7 @@ body:has(#tab-weekly.active) .top-bar .btn-print { display: none; }
 .ind-sem-docente { color: #b45309; font-weight: 700; }
 .ind-nota { max-width: 760px; margin-top: 12px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
 
-/* Indicadores > Dias do docente: uma linha por componente, uma coluna por dia. */
+/* Indicadores > Dia a dia do docente: uma linha por componente, uma coluna por dia. */
 /* Caixas de busca (Docente, Componente) com o x para limpar (26/11/2026). */
 .ind-busca { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
 #tab-indicadores #inp-docente-dias,

@@ -11,18 +11,18 @@
 // dos dias com docentes, horario e datas embaixo de cada nome (quadro_turma.mjs).
 // Navegacao (26/11/2026): turma, componente e docente levam a sub-aba deles, com
 // "Voltar". O Indicadores so le; mudar e na Lista de ofertas.
-// 28/11/2026: barra lateral estreita (Ano, Anual/PLs, Unidade, Faculdade, Turmas)
+// 28/11/2026: filtros na barra verde (Ano, Anual/PLs, Unidade, Curso, Turmas em colunas)
 // e quadros com o visual da Agenda do Docente; cada sub-aba lembra o seu PL.
-import { UNIDADE_PADRAO } from './unidades.mjs?v=202611282044';
-import { escapeHtml as esc } from './texto.mjs?v=202611282044';
-import { store } from './store.js?v=202611282044';
-import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaLabel, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611282044';
-import { formatDateBR } from './date_utils_ui.js?v=202611282044';
-import { cargaPorDocente, ordenarLinhas, SEM_DOCENTE, chaveComponente, nomesDasComponentes, semSufixoCH } from './indicadores.mjs?v=202611282044';
-import { getCalendarEvents } from './calendar.js?v=202611282044';
-import { withPlanContext } from './calendarios_ui.js?v=202611282044';
-import { fmtCH, focarDiaDoQuadro, DICA_MOUSE, entradaDias, montarQuadrosDias, textoSobrecarga, corDoQuadro } from './quadro_dias.mjs?v=202611282044';
-import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, feriadosDoQuadro, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, tabelaDaComponenteHtml, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611282044';
+import { UNIDADE_PADRAO } from './unidades.mjs?v=202611282059';
+import { escapeHtml as esc } from './texto.mjs?v=202611282059';
+import { store } from './store.js?v=202611282059';
+import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaLabel, getTurmaBaseLabel } from './curso_turma_helpers.js?v=202611282059';
+import { formatDateBR } from './date_utils_ui.js?v=202611282059';
+import { cargaPorDocente, ordenarLinhas, SEM_DOCENTE, chaveComponente, nomesDasComponentes, semSufixoCH } from './indicadores.mjs?v=202611282059';
+import { getCalendarEvents } from './calendar.js?v=202611282059';
+import { withPlanContext } from './calendarios_ui.js?v=202611282059';
+import { fmtCH, focarDiaDoQuadro, DICA_MOUSE, entradaDias, montarQuadrosDias, textoSobrecarga } from './quadro_dias.mjs?v=202611282059';
+import { aulasDaTurma, cursosDaUnidade, detalheDaLinha, linhasDaComponente, feriadosDoQuadro, linhasDaTurma, nomeDoCurso, nomeUnidade, planoDaUnidade, quadroTurmaDoPlano, tabelaDaComponenteHtml, turmasDosPlanos, unidadeDe } from './quadro_turma.mjs?v=202611282059';
 
 const VALIDADE_MS = 2 * 60 * 1000; // depois disso, abrir o menu busca de novo
 
@@ -43,7 +43,7 @@ const estado = {
     dados: null,             // { ano, planos: [{ meta, allocations }], em }
     carregando: false,
     subaba: 'carga',         // 'carga' (tabela de CH), 'dias' (dias do docente), 'componente' ou 'turma'
-    docente: '',             // docente escolhido em "Dias do docente"
+    docente: '',             // docente escolhido em "Dia a dia do docente"
     componente: '',          // componente escolhida em "Componente" (texto digitado)
     compAberta: '',          // linha com o quadro da turma aberto (chave de chaveDaLinha)
     turmaCurso: '',          // sub-aba Turma: faculdade (sigla do curso); '' = todas
@@ -51,7 +51,7 @@ const estado = {
     turmaDestaque: ''        // sub-aba Turma: 'planKey|key' da componente destacada no quadro
 };
 
-// Quadros desenhados em "Dias do docente" (para o texto do dia ao passar o mouse).
+// Quadros desenhados em "Dia a dia do docente" (para o texto do dia ao passar o mouse).
 let quadrosDias = [];
 
 export function setIndicadoresLigacoes({ carregar, erro, ajustarNomeDocente, irParaOferta: ir, plNaBarra: naBarra } = {}) {
@@ -263,7 +263,7 @@ export function setupIndicadores() {
         if (verDocente) { irParaDocente(verDocente.dataset.verDocente, verDocente.closest('[data-plan-key]')?.dataset.planKey || ''); return; }
         const verComp = ev.target.closest('button[data-ver-componente]');
         if (verComp) { irParaComponente(verComp.dataset.verComponente); return; }
-        // Dias do docente: clicar na componente abre a turma dela, com a componente em destaque.
+        // Dia a dia do docente: clicar na componente abre a turma dela, com a componente em destaque.
         const rotDias = estado.subaba === 'dias' && ev.target.closest('.dd-rot[data-dd-comp]');
         if (rotDias) {
             const key = rotDias.dataset.ddComp;
@@ -486,7 +486,7 @@ function desenhar() {
     </table></div>`;
 }
 
-// ===== Dias do docente =====
+// ===== Dia a dia do docente =====
 
 // Aulas do docente em todos os PLs do ano: um PL pode passar das datas do outro
 // (PL2 ate julho, PL3 desde junho), entao a sobrecarga do dia olha todos juntos.
@@ -516,7 +516,7 @@ function desenharDias(alvo, resumo) {
     const planos = estado.dados.planos.map(({ meta, allocations }) => ({ meta, allocations: alocacoesDoPlano(meta, allocations) }));
     quadrosDias = [];
 
-    // Dias do docente olha todas as unidades: o periodo vai sem a unidade.
+    // Dia a dia do docente olha todas as unidades: o periodo vai sem a unidade.
     const rotuloPeriodo = rotuloDoPeriodo({ comUnidade: false });
     if (!estado.docente) {
         if (resumo) resumo.innerHTML = `<b>${esc(rotuloPeriodo)}</b>`;
@@ -557,7 +557,7 @@ let linhasComponente = [];
 let linhasTurma = [];
 
 // Docente(s) da oferta; dividida: a parte de cada um. O nome abre a sub-aba
-// Dias do docente (pedido de 26/11/2026; antes abria a agenda do docente).
+// Dia a dia do docente (pedido de 26/11/2026; antes abria a agenda do docente).
 const botaoDocenteDaTabela = (d) => `<button type="button" class="ind-docente" data-ver-docente="${esc(d.nome)}" title="${esc(`Ver os dias de ${d.nome} (sub-aba Dia a dia do docente)`)}">${esc(d.nome)}</button>`;
 
 // Atalho para a Lista de ofertas. PL encerrado nao aparece na barra lateral:
@@ -663,7 +663,7 @@ function montarFaculdades() {
     if (!sel) return;
     const cursos = cursosDaUnidade(estado.unidade);
     if (!cursos.some((c) => c.sigla === estado.turmaCurso)) estado.turmaCurso = '';
-    // Como na Agenda do Docente: "Todos" e a sigla antes do nome (cabe na barra estreita).
+    // Como na Agenda do Docente: "Todos" e a sigla antes do nome (nome curto no select).
     const html = `<option value="">Todos</option>${cursos.map((c) => `<option value="${esc(c.sigla)}" title="${esc(c.curso)}">${esc(`${c.sigla} - ${c.curso}`)}</option>`).join('')}`;
     if (sel.dataset.unidade !== estado.unidade) {
         sel.innerHTML = html;
@@ -759,7 +759,7 @@ function desenharTurma(alvo, resumo) {
 // Turma, componente e docente se entrelacam: cada atalho guarda a tela de antes
 // e o botao "Voltar" volta para ela (como o voltar do navegador, so aqui dentro).
 
-// Dias do docente: de qual PL e cada componente desenhada (key -> planKey).
+// Dia a dia do docente: de qual PL e cada componente desenhada (key -> planKey).
 let diasPlanoDaKey = new Map();
 
 const CAMPOS_NAV = ['subaba', 'unidade', 'periodo', 'periodoPorSubaba', 'docente', 'componente', 'compAberta', 'turmaCurso', 'turma', 'turmaDestaque'];
@@ -828,7 +828,7 @@ function voltar() {
     if (abaIndicadores()) abaIndicadores().scrollTop = ultimo.rolagem;
 }
 
-// Turma no PL da componente, que fica em destaque (mesmo vindo do "Ano inteiro":
+// Turma no PL da componente, que fica em destaque (mesmo vindo do Anual:
 // pedido de 26/11/2026, um PL so e mais facil de ler). O Voltar devolve o periodo
 // de antes. A unidade passa a ser a da turma.
 function irParaTurma({ turmaId, planKey = '', key = '' }) {
