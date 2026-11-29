@@ -1,18 +1,18 @@
-import { store } from './store.js?v=202611282059';
-import { getCalendarEvents } from './calendar.js?v=202611282059';
-import { timeToMinutes } from './date_utils_ui.js?v=202611282059';
+import { store } from './store.js?v=202611282106';
+import { getCalendarEvents } from './calendar.js?v=202611282106';
+import { timeToMinutes } from './date_utils_ui.js?v=202611282106';
 import {
     isPendingAllocation,
     getAllocationTeachersForConflict,
     normalizeTeacherNameForMatch
-} from './allocation_helpers.js?v=202611282059';
-import { normalizeConflictSlotLabel } from './turno_helpers.js?v=202611282059';
-import { slotLabelsOverlap } from './academic_rules.mjs?v=202611282059';
-import { getTurmaLabel } from './curso_turma_helpers.js?v=202611282059';
-import { renderTeacherCalendar, withPlanContext } from './calendarios_ui.js?v=202611282059';
-import { showToastWarning } from './ui_feedback.js?v=202611282059';
-import { saoSubturmasDiferentes } from './subturmas.mjs?v=202611282059';
-import { umNomePorPessoa } from './docente_nomes.mjs?v=202611282059';
+} from './allocation_helpers.js?v=202611282106';
+import { normalizeConflictSlotLabel } from './turno_helpers.js?v=202611282106';
+import { slotLabelsOverlap } from './academic_rules.mjs?v=202611282106';
+import { getTurmaLabel } from './curso_turma_helpers.js?v=202611282106';
+import { renderTeacherCalendar, withPlanContext } from './calendarios_ui.js?v=202611282106';
+import { showToastWarning } from './ui_feedback.js?v=202611282106';
+import { saoSubturmasDiferentes } from './subturmas.mjs?v=202611282106';
+import { umNomePorPessoa } from './docente_nomes.mjs?v=202611282106';
 
 // Ref DOM de nivel de modulo (modulo deferred, DOM pronto).
 const selViewDocente = document.getElementById('sel-view-docente');

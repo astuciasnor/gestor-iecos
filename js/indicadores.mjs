@@ -13,10 +13,10 @@
 // Estagio com "CH do orientador" informada (janela Montar estagio): o docente
 // unico conta essa CH (45 de 90), nao a CH toda.
 
-import { normalizeTeacherNameForMatch, ehVaga, nomeImprovisado } from './docente_nomes.mjs?v=202611282059';
-import { chDoOrientador } from './estagio.mjs?v=202611282059';
-import { formatWeekdays, summarizeHorarios } from './resumo_docente.mjs?v=202611282059';
-import { weekdayOf } from './datas.mjs?v=202611282059';
+import { normalizeTeacherNameForMatch, ehVaga, nomeImprovisado } from './docente_nomes.mjs?v=202611282106';
+import { chDoOrientador } from './estagio.mjs?v=202611282106';
+import { formatWeekdays, summarizeHorarios } from './resumo_docente.mjs?v=202611282106';
+import { weekdayOf } from './datas.mjs?v=202611282106';
 
 export const SEM_DOCENTE = 'A definir';
 

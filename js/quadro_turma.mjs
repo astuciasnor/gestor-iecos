@@ -6,16 +6,16 @@
 // plano: { meta: { key, periodo, termStart, termEnd }, allocations, ofertas }
 // (ofertas: de ofertasDoPlano). comPlano(meta, allocations, fn): roda fn com o
 // PL no store (o motor do calendario le o store); cada tela passa o seu.
-import { escapeHtml as esc } from './texto.mjs?v=202611282059';
-import { store } from './store.js?v=202611282059';
-import { getCalendarEvents } from './calendar.js?v=202611282059';
-import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaBaseLabel, getTurmaLabel } from './curso_turma_helpers.js?v=202611282059';
-import { formatDateBR } from './date_utils_ui.js?v=202611282059';
-import { feriadosDaTurma } from './feriados.mjs?v=202611282059';
-import { chaveComponente, chaveSubturma, ofertasDoPlano, resumoDasAulas, SEM_DOCENTE } from './indicadores.mjs?v=202611282059';
-import { DICA_MOUSE, entradaDias, fmtCH, quadroTurmaHtml } from './quadro_dias.mjs?v=202611282059';
-import { numeroDaSubturma } from './subturmas.mjs?v=202611282059';
-import { UNIDADES, unidadeDoCurso } from './unidades.mjs?v=202611282059';
+import { escapeHtml as esc } from './texto.mjs?v=202611282106';
+import { store } from './store.js?v=202611282106';
+import { getCalendarEvents } from './calendar.js?v=202611282106';
+import { getCursoSiglaDaTurma, getDisciplinaCHGlobal, getTurmaBaseLabel, getTurmaLabel } from './curso_turma_helpers.js?v=202611282106';
+import { formatDateBR } from './date_utils_ui.js?v=202611282106';
+import { feriadosDaTurma } from './feriados.mjs?v=202611282106';
+import { chaveComponente, chaveSubturma, ofertasDoPlano, resumoDasAulas, SEM_DOCENTE } from './indicadores.mjs?v=202611282106';
+import { DICA_MOUSE, entradaDias, fmtCH, quadroTurmaHtml } from './quadro_dias.mjs?v=202611282106';
+import { numeroDaSubturma } from './subturmas.mjs?v=202611282106';
+import { UNIDADES, unidadeDoCurso } from './unidades.mjs?v=202611282106';
 
 // ===== Unidade, curso e turmas (os filtros da Turma) =====
 

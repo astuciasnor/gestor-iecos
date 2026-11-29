@@ -1,10 +1,10 @@
-import { buildSigaaExportPayload, filterExportableAllocations } from './academic_rules.mjs?v=202611282059';
-import { buildCanonicalOfferProjection } from './execution_engine.js?v=202611282059';
-import { store } from './store.js?v=202611282059';
-import { timeToMinutes } from './date_utils_ui.js?v=202611282059';
-import { isFaixaAllocation, isScheduledRegularAllocation } from './allocation_helpers.js?v=202611282059';
-import { cleanHorarioLabel, getGanttTurnoCode } from './turno_helpers.js?v=202611282059';
-import { computeIntensiveExecution } from './faixa_utils.js?v=202611282059';
+import { buildSigaaExportPayload, filterExportableAllocations } from './academic_rules.mjs?v=202611282106';
+import { buildCanonicalOfferProjection } from './execution_engine.js?v=202611282106';
+import { store } from './store.js?v=202611282106';
+import { timeToMinutes } from './date_utils_ui.js?v=202611282106';
+import { isFaixaAllocation, isScheduledRegularAllocation } from './allocation_helpers.js?v=202611282106';
+import { cleanHorarioLabel, getGanttTurnoCode } from './turno_helpers.js?v=202611282106';
+import { computeIntensiveExecution } from './faixa_utils.js?v=202611282106';
 
 // Codigo de horario SIGAA (ex.: 246T12) de uma oferta. Saiu do ui.js em 05/11/2026.
 

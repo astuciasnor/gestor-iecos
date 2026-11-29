@@ -1,14 +1,14 @@
-import { addDaysISO } from './datas.mjs?v=202611282059';
-import { timeToMinutesSafe, normalizeDayList, normalizeSlotList, normalizeDrawnSlotsByDay, buildDrawnSlotsByDay } from './horarios.mjs?v=202611282059';
-import { normalizeKeyPart, normalizeKeyPart as normalizeTeacherKey } from './texto.mjs?v=202611282059';
-import { getNativeTurnoValueForAllocation, getQuadroTodosRegimes } from './turno_helpers.js?v=202611282059';
-import { store } from './store.js?v=202611282059';
-import { getDaysArray, toLocalDateString } from './utils.js?v=202611282059';
-import { mapSlotToTurno, turnoDaTurmaInclui } from './turns.js?v=202611282059';
-import { slotLabelsOverlap } from './academic_rules.mjs?v=202611282059';
-import { mesmoDocente } from './docente_nomes.mjs?v=202611282059';
-import { datasFeriadoDaTurma, feriadosDaTurma } from './feriados.mjs?v=202611282059';
-import { estagioContaChoque, ehEstagio } from './estagio.mjs?v=202611282059';
+import { addDaysISO } from './datas.mjs?v=202611282106';
+import { timeToMinutesSafe, normalizeDayList, normalizeSlotList, normalizeDrawnSlotsByDay, buildDrawnSlotsByDay } from './horarios.mjs?v=202611282106';
+import { normalizeKeyPart, normalizeKeyPart as normalizeTeacherKey } from './texto.mjs?v=202611282106';
+import { getNativeTurnoValueForAllocation, getQuadroTodosRegimes } from './turno_helpers.js?v=202611282106';
+import { store } from './store.js?v=202611282106';
+import { getDaysArray, toLocalDateString } from './utils.js?v=202611282106';
+import { mapSlotToTurno, turnoDaTurmaInclui } from './turns.js?v=202611282106';
+import { slotLabelsOverlap } from './academic_rules.mjs?v=202611282106';
+import { mesmoDocente } from './docente_nomes.mjs?v=202611282106';
+import { datasFeriadoDaTurma, feriadosDaTurma } from './feriados.mjs?v=202611282106';
+import { estagioContaChoque, ehEstagio } from './estagio.mjs?v=202611282106';
 
 function normalizeCalendarSlotKey(value) {
   const match = String(value || '').match(/\d{1,2}:\d{2}/);
